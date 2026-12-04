@@ -26,6 +26,7 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)
 .sq.sel{box-shadow:inset 0 0 0 100px rgba(80,160,255,.4)}
 .sq.chk{box-shadow:inset 0 0 0 100px rgba(230,50,50,.55)}
 .sq.hint{box-shadow:inset 0 0 0 100px rgba(60,200,120,.5)}
+.sq.so{box-shadow:inset 0 0 0 100px rgba(230,90,60,.4)}.sq.mv.om::after{background:rgba(210,45,45,.5)}.sq.mv.cp.om::after{background:none;border-color:rgba(210,45,45,.6)}
 .sq.mv::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,20,20,.28)}
 .sq.mv.cp::after{width:86%;height:86%;background:none;border:5px solid rgba(20,20,20,.28)}
 .pc{width:92%;height:92%;position:relative;pointer-events:none;filter:drop-shadow(0 2px 1.5px rgba(0,0,0,.4));transition:transform .15s}
@@ -151,7 +152,7 @@ const P={best:["Nice find!","Spot on!","That’s the move I’d play."],good:["S
 const pk=a=>a[Math.random()*a.length|0];
 let G;
 function newGame(){G={s:init(),hist:[],last:null,ulast:-1,over:false,user:sd.value,lv:+lv.value,snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[]};
- addFeed("info","Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Stuck? Tap Hint.");
+ addFeed("info","Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Tap any piece, yours or mine, to see where it can go. Stuck? Tap Hint.");
  if(G.user==="b")engineMove();else render()}
 function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les})}
 function review(s,m,an,sn){const key=x=>x.f+"-"+x.t+(x.p||""),bst=an[0],mine=an.find(a=>key(a.m)===key(m)),loss=bst.sc-mine.sc,isBest=key(bst.m)===key(m);
@@ -185,9 +186,9 @@ function say(s,m,sn){const n=apply(s,m),x=s.b[m.t];if(!legal(n).length&&inCheck(
 function end(){if(legal(G.s).length)return false;G.over=true;G.busy=false;const ck=inCheck(G.s),ut=G.s.t===G.user;
  if(ck)addFeed("info",ut?"Checkmate, I got you this time. Tap Undo to try again, or start a new game. Check my notes above to see where it turned.":"Checkmate! You won. 🎉 Nicely played.");
  else addFeed("info","Stalemate, it’s a draw.","stale");return true}
-function click(i){if(G.busy||G.over||G.s.t!==G.user)return;const x=G.s.b[i],mv=legal(G.s);
- if(G.sel>=0){const c=mv.filter(m=>m.f===G.sel&&m.t===i);if(c.length)return play(c.find(m=>!m.p||m.p==="q"))}
- G.sel=x&&isW(x)===(G.s.t==="w")?i:-1;render()}
+function click(i){if(G.busy)return;const x=G.s.b[i],me=G.user==="w",live=!G.over&&G.s.t===G.user;
+ if(live&&G.sel>=0&&isW(G.s.b[G.sel])===me){const c=legal(G.s).filter(m=>m.f===G.sel&&m.t===i);if(c.length)return play(c.find(m=>!m.p||m.p==="q"))}
+ G.sel=x&&i!==G.sel?i:-1;render()}
 function play(m){const prev=G.s,sn=san(prev,m);G.snaps.push({s:prev,hist:G.hist.slice(),last:G.last,ulast:G.ulast,fl:G.feed.length});
  G.an=mkAn(prev,m);G.hist.push(sn);G.s=apply(prev,m);G.last=[m.f,m.t];G.sel=-1;G.hint=0;G.hf=G.ht=null;G.busy=true;
  if(end()){render();return}render();
@@ -200,13 +201,13 @@ function hintBtn(){if(G.busy||G.over||G.s.t!==G.user)return;const b=scoreMoves(G
  if(G.hint===1)addFeed("hint",`Look at your ${NAMES[G.s.b[b.f].toLowerCase()]} on ${sq(b.f)}. What can it do, or what is it facing? Tap Hint again to see the move.`);
  else{G.ht=b.t;addFeed("hint",`Try ${san(G.s,b)}: ${why(G.s,b)}.`)}render()}
 function undo(){if(G.busy||!G.snaps.length)return;const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null});G.feed.length=p.fl;render()}
-function render(){const fl=G.user==="b",ck=inCheck(G.s)?kingSq(G.s.b,G.s.t==="w"):-1,mv=G.sel>=0?legal(G.s).filter(m=>m.f===G.sel).map(m=>m.t):[];let h="";
+function render(){const fl=G.user==="b",ck=inCheck(G.s)?kingSq(G.s.b,G.s.t==="w"):-1,sc=G.sel>=0?(isW(G.s.b[G.sel])?"w":"b"):"",ob=sc&&sc!==G.user,mv=sc?legal({...G.s,t:sc,ep:sc===G.s.t?G.s.ep:-1}).filter(m=>m.f===G.sel).map(m=>m.t):[];let h="";
  for(let v=0;v<64;v++){const i=fl?63-v:v,r=i>>3,c=i&7,x=G.s.b[i];let cl="sq "+((r+c)%2?"d":"l");
-  if(G.last&&(i===G.last[0]||i===G.last[1]))cl+=" last";if(i===G.sel)cl+=" sel";if(i===ck)cl+=" chk";if(i===G.hf||i===G.ht)cl+=" hint";
-  if(mv.includes(i))cl+=" mv"+(x?" cp":"");
+  if(G.last&&(i===G.last[0]||i===G.last[1]))cl+=" last";if(i===G.sel)cl+=ob?" sel so":" sel";if(i===ck)cl+=" chk";if(i===G.hf||i===G.ht)cl+=" hint";
+  if(mv.includes(i))cl+=" mv"+(x?" cp":"")+(ob?" om":"");
   h+=`<div class="${cl}" data-i="${i}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100"><use href="#${x.toLowerCase()}"/></svg>`:""}${(v&7)===0?`<span class="co r">${8-r}</span>`:""}${(v>>3)===7?`<span class="co f">${FL[c]}</span>`:""}</div>`}
  board.innerHTML=h;
- st.textContent=G.over?"Game over":G.busy?"Dr. Howl is thinking…":inCheck(G.s)?"Your move, you’re in check!":"Your move";
+ st.textContent=G.over?"Game over":G.busy?"Dr. Howl is thinking…":ob?"Opponent’s possible moves (red)":inCheck(G.s)?"Your move, you’re in check!":"Your move";
  op.textContent=opening(G.hist)?"Opening: "+opening(G.hist):"";
  feed.innerHTML=G.feed.slice().reverse().map(e=>`<div class="fe ${e.tag}"><span class="chip">${CH[e.tag]}</span> ${e.txt}${e.les?`<div class="les">📘 ${LES[e.les]}</div>`:""}</div>`).join("");
  let m="";for(let i=0;i<G.hist.length;i+=2)m+=`<i>${i/2+1}.</i><span>${G.hist[i]}</span><span>${G.hist[i+1]||""}</span>`;mv_.innerHTML=m;mv_.scrollTop=mv_.scrollHeight;runAnim()}

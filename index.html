@@ -14,7 +14,7 @@
 :root[data-theme="dark"]{--bg:#171715;--card:#22221f;--tx:#ecebe6;--mut:#9a988f;--bd:#34332f;--ac:#7fc394}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:12px 16px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,520px) minmax(0,1fr);--bs:min(calc(100vw - 32px),520px)}
+.wrap{max-width:980px;margin:0 auto;padding:8px 16px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,520px) minmax(0,1fr);--bs:min(calc(100vw - 32px),520px)}
 @media(max-width:780px){.wrap{grid-template-columns:minmax(0,1fr)}}
 h1{font-size:20px;margin:0 0 8px}h1 small{font-weight:400;color:var(--mut);font-size:13px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:0 0 8px}
@@ -44,7 +44,7 @@ button,select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid v
 button:active{transform:scale(.97)}#bh{background:var(--ac);color:#fff;border-color:var(--ac)}
 label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
-#feed{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#feed{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .fe{border-left:4px solid var(--bd);padding:6px 10px;background:rgba(127,127,127,.07);border-radius:0 8px 8px 0}
 .chip{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
 .best{border-color:#2f9e5a}.best .chip{color:#2f9e5a}.good{border-color:#5b8def}.good .chip{color:#5b8def}
@@ -53,6 +53,8 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 .hint{border-color:#2f9e5a}
 .les{margin-top:6px;font-size:13px;color:var(--mut)}
 #mv{display:grid;grid-template-columns:auto 1fr 1fr;gap:2px 10px;font-size:14px;max-height:160px;overflow-y:auto}#mv i{color:var(--mut);font-style:normal}
+.bar{display:flex;gap:6px;margin-bottom:6px;align-items:center}.bar button,.bar select{padding:7px 10px;font-size:14px}.bar select{flex:1;min-width:0}
+#st::before{content:"🐺 "}.coach{margin:10px 0 0;padding:8px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#eadfc4"/><stop offset="1" stop-color="#c9b690"/></linearGradient>
@@ -65,20 +67,17 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 <symbol id="k" viewBox="0 0 100 100"><path d="M46 6h8v8h8v8h-8v6h-8v-6h-8v-8h8z"/><path d="M32 72L24 46C24 34 40 30 50 36C60 30 76 34 76 46L68 72z"/><path d="M26 88q0-10 8-14h32q8 4 8 14z"/><path d="M36 58h28" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 </defs></svg>
 <div class="wrap">
- <div>
-  <h1>🐺 Dr. Howl <small>free chess coach — comments on every move</small></h1>
+ <div class="main">
+  <div class="bar">
+   <button id="bh" title="Hint">💡 Hint</button><button id="bu" title="Undo">↩</button><button id="bn" title="New game">⟳</button>
+   <select id="sd" title="Play as"><option value="w">White</option><option value="b">Black</option></select>
+   <select id="lv" title="Level"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option></select>
+  </div>
   <div class="top"><b id="st"></b><span id="op"></span></div>
   <div id="board"></div>
-  <div class="ctl"><button id="bh">💡 Hint</button><button id="bu">↩ Undo</button><button id="bn">New game</button></div>
-  <div class="ctl">
-   <label>Play as <select id="sd"><option value="w">White</option><option value="b">Black</option></select></label>
-   <label>Level <select id="lv"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option></select></label>
-  </div>
+  <div class="card coach"><div id="feed"></div></div>
  </div>
- <div>
-  <div class="card"><h2>Coach</h2><div id="feed"></div></div>
-  <div class="card"><h2>Moves</h2><div id="mv"></div></div>
- </div>
+ <div><div class="card"><h2>Moves</h2><div id="mv"></div></div></div>
 </div>
 <script>
 const V={p:100,n:320,b:330,r:500,q:900,k:0},NAMES={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};

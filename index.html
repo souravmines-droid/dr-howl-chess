@@ -69,7 +69,7 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 <div class="wrap">
  <div class="main">
   <div class="bar">
-   <button id="bh" title="Hint">💡 Hint</button><button id="bu" title="Undo">↩</button><button id="bn" title="New game">⟳</button>
+   <button id="bh" title="Hint">💡 Hint</button><button id="bu" title="Undo">↩</button><button id="bn" title="New game">⟳</button><button id="bv" title="Voice on/off">🔊</button>
    <select id="sd" title="Play as"><option value="w">White</option><option value="b">Black</option></select>
    <select id="lv" title="Level"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option></select>
   </div>
@@ -150,10 +150,10 @@ const CH={best:"Best move",good:"Good",inaccuracy:"Inaccuracy",mistake:"Mistake"
 const P={best:["Nice find!","Spot on!","That’s the move I’d play."],good:["Solid.","Good move.","Fine choice."],inaccuracy:["Hmm, a bit loose."],mistake:["Oof, careful."],blunder:["Ouch, blunder alert!"],forced:["Only move, well done."]};
 const pk=a=>a[Math.random()*a.length|0];
 let G;
-function newGame(){G={s:init(),hist:[],last:null,ulast:-1,over:false,user:sd.value,lv:+lv.value,snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[]};
+function newGame(){stopV();G={s:init(),hist:[],last:null,ulast:-1,over:false,user:sd.value,lv:+lv.value,snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[]};
  addFeed("info","Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Tap any piece, yours or mine, to see where it can go. Stuck? Tap Hint.");
  if(G.user==="b")engineMove();else render()}
-function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les})}
+function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les});spk(txt);if(les)spk("Lesson. "+LES[les])}
 function review(s,m,an,sn){const key=x=>x.f+"-"+x.t+(x.p||""),bst=an[0],mine=an.find(a=>key(a.m)===key(m)),loss=bst.sc-mine.sc,isBest=key(bst.m)===key(m);
  const tag=an.length===1?"forced":isBest||loss<=8?"best":loss<=40?"good":loss<=100?"inaccuracy":loss<=250?"mistake":"blunder";
  const k=s.b[m.f].toLowerCase(),cap=s.b[m.t]||(m.fl==="ep"?"p":""),n=apply(s,m);let txt="",les="";
@@ -188,7 +188,7 @@ function end(){if(legal(G.s).length)return false;G.over=true;G.busy=false;const 
 function click(i){if(G.busy)return;const x=G.s.b[i],me=G.user==="w",live=!G.over&&G.s.t===G.user;
  if(live&&G.sel>=0&&isW(G.s.b[G.sel])===me){const c=legal(G.s).filter(m=>m.f===G.sel&&m.t===i);if(c.length)return play(c.find(m=>!m.p||m.p==="q"))}
  G.sel=x&&i!==G.sel?i:-1;render()}
-function play(m){const prev=G.s,sn=san(prev,m);G.snaps.push({s:prev,hist:G.hist.slice(),last:G.last,ulast:G.ulast,fl:G.feed.length});
+function play(m){stopV();const prev=G.s,sn=san(prev,m);G.snaps.push({s:prev,hist:G.hist.slice(),last:G.last,ulast:G.ulast,fl:G.feed.length});
  G.an=mkAn(prev,m);G.hist.push(sn);G.s=apply(prev,m);G.last=[m.f,m.t];G.sel=-1;G.hint=0;G.hf=G.ht=null;G.busy=true;
  if(end()){render();return}render();
  setTimeout(()=>{review(prev,m,scoreMoves(prev,2),sn);G.ulast=m.t;render();setTimeout(engineMove,250)},40)}
@@ -199,7 +199,7 @@ function engineMove(){G.busy=true;render();setTimeout(()=>{const s=G.s,m=pick(s,
 function hintBtn(){if(G.busy||G.over||G.s.t!==G.user)return;const b=scoreMoves(G.s,2)[0].m;G.hint++;G.hf=b.f;
  if(G.hint===1)addFeed("hint",`Look at your ${NAMES[G.s.b[b.f].toLowerCase()]} on ${sq(b.f)}. What can it do, or what is it facing? Tap Hint again to see the move.`);
  else{G.ht=b.t;addFeed("hint",`Try ${san(G.s,b)}: ${why(G.s,b)}.`)}render()}
-function undo(){if(G.busy||!G.snaps.length)return;const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null});G.feed.length=p.fl;render()}
+function undo(){if(G.busy||!G.snaps.length)return;stopV();const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null});G.feed.length=p.fl;render()}
 function render(){const fl=G.user==="b",ck=inCheck(G.s)?kingSq(G.s.b,G.s.t==="w"):-1,sc=G.sel>=0?(isW(G.s.b[G.sel])?"w":"b"):"",ob=sc&&sc!==G.user,mv=sc?legal({...G.s,t:sc,ep:sc===G.s.t?G.s.ep:-1}).filter(m=>m.f===G.sel).map(m=>m.t):[];let h="";
  for(let v=0;v<64;v++){const i=fl?63-v:v,r=i>>3,c=i&7,x=G.s.b[i];let cl="sq "+((r+c)%2?"d":"l");
   if(G.last&&(i===G.last[0]||i===G.last[1]))cl+=" last";if(i===G.sel)cl+=ob?" sel so":" sel";if(i===ck)cl+=" chk";if(i===G.hf||i===G.ht)cl+=" hint";
@@ -219,6 +219,17 @@ function runAnim(){const a=G.an;G.an=null;if(!a)return;const fl=G.user==="b",pos
  if(a.cap){const se=board.querySelector(`[data-i="${a.cap.sq}"]`);if(se){const d=document.createElement("div");d.innerHTML=`<svg class="pc ${a.cap.cls}" viewBox="0 0 100 100"><use href="#${a.cap.k}"/></svg>`;const g=d.firstChild;g.style.cssText="position:absolute;z-index:4;left:4%;top:4%";se.appendChild(g);g.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.4) rotate(25deg)"}],{duration:340,delay:150,fill:"forwards"}).onfinish=()=>g.remove()}}
  snd(!!a.cap)}
 const mv_=document.getElementById("mv");
+const PN={K:"king",Q:"queen",R:"rook",B:"bishop",N:"knight"},TTS="speechSynthesis" in window;let VO=true,ready=false;try{VO=localStorage.getItem("howl-voice")!=="off"}catch(e){}
+function stopV(){if(TTS)speechSynthesis.cancel()}
+function bestVoice(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));for(const r of[/premium|enhanced/i,/samantha|daniel|karen|moira|serena|google uk english|google us english/i]){const f=v.find(x=>r.test(x.name));if(f)return f}return v[0]||null}
+function spokenText(t){return t.replace(/O-O-O/g,"castles queenside").replace(/O-O/g,"castles kingside")
+ .replace(/\b([KQRBN])([a-h1-8]?)(x?)([a-h])([1-8])([+#])?/g,(m,p,d,x,f,r,c)=>`${PN[p]} ${d?d+" ":""}${x?"takes":"to"} ${f} ${r}${c==="+"?", check":c==="#"?", checkmate":""}`)
+ .replace(/\b([a-h])x([a-h])([1-8])/g,"$1 takes $2 $3").replace(/=([QRBN])/g,(m,p)=>" promotes to "+PN[p]).replace(/\b([a-h])([1-8])\b/g,"$1 $2")
+ .replace(/[+#]/g,"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+/g," ").trim()}
+function spk(t){if(!VO||!TTS||!ready)return;const u=new SpeechSynthesisUtterance(spokenText(t)),v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=1;u.pitch=1.05;speechSynthesis.speak(u)}
+addEventListener("pointerdown",()=>{if(ready)return;ready=true;if(TTS){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}},{once:true,capture:true});
+if(!TTS)bv.style.display="none";bv.textContent=VO?"🔊":"🔇";
+bv.onclick=()=>{VO=!VO;bv.textContent=VO?"🔊":"🔇";if(VO)spk("Voice on.");else stopV();try{localStorage.setItem("howl-voice",VO?"on":"off")}catch(e){}};
 board.onclick=e=>{const d=e.target.closest(".sq");if(d)click(+d.dataset.i)};
 bh.onclick=hintBtn;bu.onclick=undo;bn.onclick=newGame;sd.onchange=newGame;lv.onchange=()=>{G.lv=+lv.value};
 newGame();

@@ -54,7 +54,7 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 .les{margin-top:6px;font-size:13px;color:var(--mut)}
 #mv{display:grid;grid-template-columns:auto 1fr 1fr;gap:2px 10px;font-size:14px;max-height:160px;overflow-y:auto}#mv i{color:var(--mut);font-style:normal}
 .bar{display:flex;gap:6px;margin-bottom:6px;align-items:center}.bar button,.bar select{padding:7px 10px;font-size:14px}.bar select{flex:1;min-width:0}
-#st::before{content:"🐺 "}.coach{margin:10px 0 0;padding:8px}
+#st::before{content:"🐺 "}.ch{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}.ch select{padding:3px 6px;font-size:12px;max-width:65%;text-transform:none}.coach{margin:10px 0 0;padding:8px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#eadfc4"/><stop offset="1" stop-color="#c9b690"/></linearGradient>
@@ -75,7 +75,7 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
   </div>
   <div class="top"><b id="st"></b><span id="op"></span></div>
   <div id="board"></div>
-  <div class="card coach"><div id="feed"></div></div>
+  <div class="card coach"><div class="ch"><span>Coach</span><select id="vc" title="Voice"></select></div><div id="feed"></div></div>
  </div>
  <div><div class="card"><h2>Moves</h2><div id="mv"></div></div></div>
 </div>
@@ -147,13 +147,13 @@ const OPEN=[["e4 e5 Nf3 Nc6 Bb5","Ruy Lopez"],["e4 e5 Nf3 Nc6 Bc4","Italian Game
 const opening=h=>{const j=h.join(" ");for(const[k,n]of OPEN)if(j===k||j.startsWith(k+" "))return n;return""};
 const LES={hanging:"Before every move ask: what can my opponent capture now? A piece nobody defends is a free gift. Run this blunder check after each move.",fork:"A fork is one piece attacking two targets at once. Knights are the classic forkers because defenders can’t hit them back easily.",castle:"Castling does two jobs: it shelters the king behind pawns and brings a rook toward the center. Aim to castle within the first 10 moves.",develop:"Opening checklist: control the center, develop knights before bishops, castle early, and don’t move the same piece twice without a reason.",center:"Pawns on e4 and d4 claim space and open lines for your bishops and queen.",queen:"The queen is precious. Bring her out early and your opponent gains tempo by attacking her with minor pieces.",rim:"A knight on the rim attacks 2–4 squares instead of 8. Knights belong near the center.",twice:"Every opening move should add something new. Moving the same piece twice usually loses a tempo.",check:"Checks are forcing, but only give them when they achieve something, like winning material or driving the king somewhere worse.",trade:"When you’re ahead in material, trade pieces. Simplifying makes your extra material count for more.",endgame:"In the endgame your king becomes a fighting piece. March it toward the center and the action.",stale:"When you’re winning, always check that the enemy king still has a legal move. Stalemate turns wins into draws."};
 const CH={best:"Best move",good:"Good",inaccuracy:"Inaccuracy",mistake:"Mistake",blunder:"Blunder",forced:"Forced",opp:"Dr. Howl plays",hint:"Hint",info:"Dr. Howl"};
-const P={best:["Nice find!","Spot on!","That’s the move I’d play."],good:["Solid.","Good move.","Fine choice."],inaccuracy:["Hmm, a bit loose."],mistake:["Oof, careful."],blunder:["Ouch, blunder alert!"],forced:["Only move, well done."]};
+const P={best:["Excellent find!","Precisely!","That’s the move I’d play."],good:["Sound.","A good move.","A fine choice."],inaccuracy:["Hmm. A little imprecise."],mistake:["Ah, do be careful."],blunder:["Oh dear. That is a blunder."],forced:["The only move. Well done."]};
 const pk=a=>a[Math.random()*a.length|0];
 let G;
 function newGame(){stopV();G={s:init(),hist:[],last:null,ulast:-1,over:false,user:sd.value,lv:+lv.value,snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[]};
  addFeed("info","Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Tap any piece, yours or mine, to see where it can go. Stuck? Tap Hint.");
  if(G.user==="b")engineMove();else render()}
-function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les});spk(txt);if(les)spk("Lesson. "+LES[les])}
+function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les});spk(txt);if(les)spk("Lesson. "+LES[les],1)}
 function review(s,m,an,sn){const key=x=>x.f+"-"+x.t+(x.p||""),bst=an[0],mine=an.find(a=>key(a.m)===key(m)),loss=bst.sc-mine.sc,isBest=key(bst.m)===key(m);
  const tag=an.length===1?"forced":isBest||loss<=8?"best":loss<=40?"good":loss<=100?"inaccuracy":loss<=250?"mistake":"blunder";
  const k=s.b[m.f].toLowerCase(),cap=s.b[m.t]||(m.fl==="ep"?"p":""),n=apply(s,m);let txt="",les="";
@@ -221,15 +221,26 @@ function runAnim(){const a=G.an;G.an=null;if(!a)return;const fl=G.user==="b",pos
 const mv_=document.getElementById("mv");
 const PN={K:"king",Q:"queen",R:"rook",B:"bishop",N:"knight"},TTS="speechSynthesis" in window;let VO=true,ready=false;try{VO=localStorage.getItem("howl-voice")!=="off"}catch(e){}
 function stopV(){if(TTS)speechSynthesis.cancel()}
-function bestVoice(){const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));for(const r of[/premium|enhanced/i,/samantha|daniel|karen|moira|serena|google uk english|google us english/i]){const f=v.find(x=>r.test(x.name));if(f)return f}return v[0]||null}
+let VCH="";try{VCH=localStorage.getItem("howl-vname")||""}catch(e){}
+const enV=()=>speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang));
+function bestVoice(){const v=enV();if(VCH){const f=v.find(x=>x.name===VCH);if(f)return f}
+ const q=x=>/premium|enhanced|natural|neural/i.test(x.name)?2:0,p=x=>/daniel|arthur|oliver|rishi|gordon|aaron|alex|google uk english male|fred/i.test(x.name)?1:0,g=x=>/en-GB/i.test(x.lang)?.5:0;
+ return v.slice().sort((a,b)=>q(b)+p(b)+g(b)-q(a)-p(a)-g(a))[0]||null}
+function fillVoices(){if(!TTS)return;const v=enV();vc.innerHTML='<option value="">Auto voice</option>'+v.map(x=>`<option value="${x.name}">${x.name}</option>`).join("");vc.value=v.some(x=>x.name===VCH)?VCH:""}
 function spokenText(t){return t.replace(/O-O-O/g,"castles queenside").replace(/O-O/g,"castles kingside")
  .replace(/\b([KQRBN])([a-h1-8]?)(x?)([a-h])([1-8])([+#])?/g,(m,p,d,x,f,r,c)=>`${PN[p]} ${d?d+" ":""}${x?"takes":"to"} ${f} ${r}${c==="+"?", check":c==="#"?", checkmate":""}`)
  .replace(/\b([a-h])x([a-h])([1-8])/g,"$1 takes $2 $3").replace(/=([QRBN])/g,(m,p)=>" promotes to "+PN[p]).replace(/\b([a-h])([1-8])\b/g,"$1 $2")
  .replace(/[+#]/g,"").replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,"").replace(/\s+/g," ").trim()}
-function spk(t){if(!VO||!TTS||!ready)return;const u=new SpeechSynthesisUtterance(spokenText(t)),v=bestVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=1;u.pitch=1.05;speechSynthesis.speak(u)}
-addEventListener("pointerdown",()=>{if(ready)return;ready=true;if(TTS){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}},{once:true,capture:true});
+function spk(t,slow){if(!VO||!TTS||!ready)return;const v=bestVoice(),ch=spokenText(t).match(/[^.!?:;,]+[.!?:;,]?/g)||[],fem=v&&/female|samantha|karen|moira|serena|victoria|susan/i.test(v.name);
+ ch.forEach((c,i)=>{c=c.trim();if(!c)return;const u=new SpeechSynthesisUtterance(c),e=c.slice(-1),j=()=>Math.random()*.06-.03;
+  if(v){u.voice=v;u.lang=v.lang}else u.lang="en-GB";
+  u.rate=Math.max(.7,(slow?.86:.93)+j()+(c.length<14?.03:0));
+  u.pitch=Math.max(.5,(fem?.98:.88)+(e==="!"?.12:e==="?"?.1:e===","?.02:e==="."?-.06:0)+(i===0?.03:0)+j());
+  speechSynthesis.speak(u)})}
+addEventListener("pointerdown",()=>{if(ready)return;ready=true;if(TTS)fillVoices();if(TTS){const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}},{once:true,capture:true});
 if(!TTS)bv.style.display="none";bv.textContent=VO?"🔊":"🔇";
 bv.onclick=()=>{VO=!VO;bv.textContent=VO?"🔊":"🔇";if(VO)spk("Voice on.");else stopV();try{localStorage.setItem("howl-voice",VO?"on":"off")}catch(e){}};
+if(TTS){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;vc.onchange=()=>{VCH=vc.value;try{localStorage.setItem("howl-vname",VCH)}catch(e){}stopV();spk("Good day. I am your chess professor.")}}else vc.style.display="none";
 board.onclick=e=>{const d=e.target.closest(".sq");if(d)click(+d.dataset.i)};
 bh.onclick=hintBtn;bu.onclick=undo;bn.onclick=newGame;sd.onchange=newGame;lv.onchange=()=>{G.lv=+lv.value};
 newGame();

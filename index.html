@@ -55,10 +55,52 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 #mv{display:grid;grid-template-columns:auto 1fr 1fr;gap:2px 10px;font-size:14px;max-height:160px;overflow-y:auto}#mv i{color:var(--mut);font-style:normal}
 .bar{display:flex;gap:6px;margin-bottom:6px;align-items:center}.bar button,.bar select{padding:7px 10px;font-size:14px}.bar select{flex:1;min-width:0}
 #st::before{content:"🐺 "}.ch{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}.ch select{padding:3px 6px;font-size:12px;max-width:65%;text-transform:none}.coach{margin:10px 0 0;padding:8px}
+
+body{background-attachment:fixed;background-size:cover}
+[data-bg="1"]{background:radial-gradient(1.5px 1.5px at 18% 22%,#fff9,transparent),radial-gradient(1px 1px at 72% 12%,#fff8,transparent),radial-gradient(1.5px 1.5px at 55% 70%,#fff7,transparent),radial-gradient(1px 1px at 88% 82%,#fff8,transparent),linear-gradient(160deg,#0a0f26,#1c2250 70%,#2a1f55)}
+[data-bg="2"]{background:linear-gradient(160deg,#0d2418,#2f5d43 70%,#4d8a62)}
+[data-bg="3"]{background:linear-gradient(160deg,#25090f,#8a3b2a 60%,#e0953f)}
+[data-bg="4"]{background:repeating-conic-gradient(#f1ede3 0 25%,#e6e0d1 0 50%) 0 0/48px 48px}
+.top{background:var(--card);padding:6px 10px;border-radius:8px}
+[data-set=retro] .pw use{fill:#f4e6c4;stroke:#2b1a10;stroke-width:3.6}[data-set=retro] .pb use{fill:#a8452f;stroke:#2b1a10;stroke-width:3.6}[data-set=retro] .pc{filter:drop-shadow(2px 3px 0 rgba(0,0,0,.5))}[data-set=retro] .pw{color:#2b1a10}[data-set=retro] .pb{color:#f4e6c4}
+body[data-set=retro] .l{background:#e8d3a2}body[data-set=retro] .d{background:#b5703f}
+[data-set=fantasy] .pw use{fill:url(#gfw);stroke:#4a3206}[data-set=fantasy] .pb use{fill:url(#gfb);stroke:#12062b}[data-set=fantasy] .pc{filter:drop-shadow(0 0 5px rgba(255,190,60,.7))}[data-set=fantasy] .pb{color:#e8d6ff}[data-set=fantasy] .pw{color:#4a3206}
+body[data-set=fantasy] .l{background:#c9bfe0}body[data-set=fantasy] .d{background:#5f4a8f}
+[data-set=matrix] .pw use{fill:#0aff6a;fill-opacity:.85;stroke:#00ff66}[data-set=matrix] .pb use{fill:#001a0a;stroke:#00c853}[data-set=matrix] .pc{filter:drop-shadow(0 0 4px #00ff66)}[data-set=matrix] .pw{color:#003d17}[data-set=matrix] .pb{color:#00ff66}
+body[data-set=matrix] .l{background:#0b2a17}body[data-set=matrix] .d{background:#04120a}
+#ov{position:fixed;inset:0;z-index:50;background:#07090d;color:#ece9e0;overflow-y:auto;display:none;padding:calc(env(safe-area-inset-top,0px) + 18px) 22px calc(env(safe-area-inset-bottom,0px) + 22px);font-family:Georgia,"Times New Roman",serif}
+#ov.on{display:block}
+.mbg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.mbg::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.05) 0 25%,transparent 0 50%) 0 0/70px 70px;transform:rotate(-12deg);animation:drift 40s linear infinite;-webkit-mask-image:radial-gradient(circle at 70% 30%,#000,transparent 65%);mask-image:radial-gradient(circle at 70% 30%,#000,transparent 65%)}
+@keyframes drift{to{background-position:140px 70px}}
+.fl{position:absolute;width:90px;height:90px;opacity:.12;animation:flt 14s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-26px) rotate(6deg)}}
+.mc{position:relative;max-width:460px;margin:0 auto}
+.logo{font-size:68px;line-height:.95;letter-spacing:-.03em;font-weight:700;margin:6vh 0 4px;display:flex}
+.logo span{display:inline-block;opacity:0;transform:translateY(40px) rotate(6deg);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.tag{font:13px system-ui;letter-spacing:.3em;text-transform:uppercase;color:#c9a25a;opacity:0;animation:up .8s .6s forwards;margin-bottom:34px}
+.mi{display:flex;align-items:baseline;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid #ffffff1f;border-radius:0;color:inherit;padding:14px 0;text-align:left;font:inherit;position:relative;opacity:0;transform:translateX(-26px);animation:in .6s forwards;cursor:pointer;overflow:hidden}
+@keyframes in{to{opacity:1;transform:none}}
+.mi i{font:12px system-ui;color:#c9a25a;font-style:normal;width:22px}
+.mi b{font-size:28px;font-weight:400;transition:transform .3s,letter-spacing .3s}
+.mi small{font:12px system-ui;color:#8d8a80;margin-left:auto;text-align:right}
+.mi::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,#c9a25a,transparent);transform:translateX(-101%);transition:transform .45s}
+.mi:hover::after,.mi:active::after{transform:none}.mi:hover b,.mi:active b{transform:translateX(8px);letter-spacing:.02em}
+.mi:disabled{opacity:.35!important;cursor:default}
+.sub h2{font:400 34px Georgia,serif;margin:3vh 0 4px;text-transform:none;color:#ece9e0;letter-spacing:0}
+.sub p{color:#9a978c;font:14px/1.5 system-ui;margin:0 0 18px}
+.bk{background:none;border:0;color:#c9a25a;font:13px system-ui;letter-spacing:.2em;text-transform:uppercase;padding:6px 0;cursor:pointer}
+.tc{display:block;width:100%;text-align:left;background:#ffffff0a;border:1px solid #ffffff1a;border-radius:12px;color:inherit;padding:14px;margin-bottom:10px;font:15px/1.5 system-ui;cursor:pointer;opacity:0;transform:translateY(12px);animation:in .5s forwards}
+.tc b{display:block;font:20px Georgia,serif;margin-bottom:2px}.tc span{color:#9a978c;font-size:13px}
+.gold{background:#c9a25a;color:#1a1304;border:0;border-radius:10px;padding:12px 18px;font:600 15px system-ui;margin-top:6px;cursor:pointer}
+.sw{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.sw>div{width:calc(50% - 5px);box-sizing:border-box;border:1px solid #ffffff22;border-radius:12px;padding:10px;text-align:center;font:13px system-ui;cursor:pointer;color:#cfcabd}
+.sw>div.on{border-color:#c9a25a;box-shadow:0 0 0 1px #c9a25a}.sw .pc{width:46px;height:46px}.bgp{height:46px;border-radius:8px;margin-bottom:6px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#eadfc4"/><stop offset="1" stop-color="#c9b690"/></linearGradient>
 <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6a72"/><stop offset=".5" stop-color="#2e2e34"/><stop offset="1" stop-color="#101012"/></linearGradient>
+<linearGradient id="gfw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".6" stop-color="#f0c640"/><stop offset="1" stop-color="#b8860b"/></linearGradient><linearGradient id="gfb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5fe0"/><stop offset=".6" stop-color="#3a1d78"/><stop offset="1" stop-color="#150833"/></linearGradient>
 <symbol id="p" viewBox="0 0 100 100"><circle cx="50" cy="30" r="12"/><path d="M40 72Q42 56 44 45h12Q58 56 60 72Z"/><path d="M28 86q0-10 10-14h24q10 4 10 14z"/></symbol>
 <symbol id="r" viewBox="0 0 100 100"><path d="M28 22h12v8h6v-8h8v8h6v-8h12v22H28z"/><path d="M34 44h32l3 26H31z"/><path d="M26 86q0-10 8-14h32q8 4 8 14z"/><path d="M34 54h32" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="b" viewBox="0 0 100 100"><circle cx="50" cy="14" r="5"/><path d="M50 20C64 30 68 42 62 52c-2 3-4 4-4 6H42c0-2-2-3-4-6-6-10-2-22 12-32z"/><path d="M36 58h28v8H36z"/><path d="M40 66h20l4 8H36z"/><path d="M26 86q0-10 10-12h28q10 2 10 12z"/><path d="M54 30l-8 14" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
@@ -69,7 +111,7 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 <div class="wrap">
  <div class="main">
   <div class="bar">
-   <button id="bh" title="Hint">💡 Hint</button><button id="bu" title="Undo">↩</button><button id="bn" title="New game">⟳</button><button id="bv" title="Voice on/off">🔊</button>
+   <button id="bm" title="Menu">☰</button><button id="bh" title="Hint">💡</button><button id="bu" title="Undo">↩</button><button id="bn" title="New game">⟳</button><button id="bv" title="Voice on/off">🔊</button>
    <select id="sd" title="Play as"><option value="w">White</option><option value="b">Black</option></select>
    <select id="lv" title="Level"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option></select>
   </div>
@@ -79,6 +121,7 @@ label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
  </div>
  <div><div class="card"><h2>Moves</h2><div id="mv"></div></div></div>
 </div>
+<div id="ov"></div>
 <script>
 const V={p:100,n:320,b:330,r:500,q:900,k:0},NAMES={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
 const GL={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"},FL="abcdefgh",INF=1e6,MATE=1e5;
@@ -150,9 +193,11 @@ const CH={best:"Best move",good:"Good",inaccuracy:"Inaccuracy",mistake:"Mistake"
 const P={best:["Excellent find!","Precisely!","That’s the move I’d play."],good:["Sound.","A good move.","A fine choice."],inaccuracy:["Hmm. A little imprecise."],mistake:["Ah, do be careful."],blunder:["Oh dear. That is a blunder."],forced:["The only move. Well done."]};
 const pk=a=>a[Math.random()*a.length|0];
 let G;
-function newGame(){stopV();G={s:init(),hist:[],last:null,ulast:-1,over:false,user:sd.value,lv:+lv.value,snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[]};
- addFeed("info","Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Tap any piece, yours or mine, to see where it can go. Stuck? Tap Hint.");
- if(G.user==="b")engineMove();else render()}
+function newGame(mode,o){o=o||{};stopV();const cpu=mode!=="pvp",user=o.user||(cpu?sd.value:"w"),lvl=o.lv!==undefined?o.lv:+lv.value;
+ G={s:o.s||init(),hist:o.hist?o.hist.slice():[],last:o.last||null,ulast:-1,over:false,user,lv:lvl,mode:cpu?"cpu":"pvp",flip:cpu&&user==="b",snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[],title:o.title||"",opt:o};
+ if(cpu){sd.value=user;lv.value=lvl}for(const e of[bh,sd,lv])e.style.display=cpu?"":"none";
+ addFeed("info",o.msg||(cpu?"Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Tap any piece, yours or mine, to see where it can go. Stuck? Tap Hint.":"Pass and play! White moves first. Tap any piece to see where it can go."));
+ if(cpu&&!G.over&&G.s.t!==G.user)engineMove();else render()}
 function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les});spk(txt);if(les)spk("Lesson. "+LES[les],1)}
 function review(s,m,an,sn){const key=x=>x.f+"-"+x.t+(x.p||""),bst=an[0],mine=an.find(a=>key(a.m)===key(m)),loss=bst.sc-mine.sc,isBest=key(bst.m)===key(m);
  const tag=an.length===1?"forced":isBest||loss<=8?"best":loss<=40?"good":loss<=100?"inaccuracy":loss<=250?"mistake":"blunder";
@@ -182,14 +227,14 @@ function say(s,m,sn){const n=apply(s,m),x=s.b[m.t];if(!legal(n).length&&inCheck(
  else if(inCheck(n))r="Check!";
  else{const a=[...new Set(attacks(s,m))].filter(k=>k!=="p");r=a.length?`That eyes your ${a.map(k=>NAMES[k]).join(" and ")}.`:s.n<=8?"I’m getting my pieces into play.":"A quiet, improving move."}
  return`${sn}: ${r}`}
-function end(){if(legal(G.s).length)return false;G.over=true;G.busy=false;const ck=inCheck(G.s),ut=G.s.t===G.user;
+function end(){if(legal(G.s).length)return false;G.over=true;G.busy=false;const ck=inCheck(G.s),ut=G.s.t===G.user;if(G.mode==="pvp"){addFeed("info",ck?`Checkmate! ${G.s.t==="w"?"Black":"White"} wins. 🎉`:"Stalemate, it’s a draw.");return true}
  if(ck)addFeed("info",ut?"Checkmate, I got you this time. Tap Undo to try again, or start a new game. Check my notes above to see where it turned.":"Checkmate! You won. 🎉 Nicely played.");
  else addFeed("info","Stalemate, it’s a draw.","stale");return true}
 function click(i){if(G.busy)return;const x=G.s.b[i],me=G.user==="w",live=!G.over&&G.s.t===G.user;
  if(live&&G.sel>=0&&isW(G.s.b[G.sel])===me){const c=legal(G.s).filter(m=>m.f===G.sel&&m.t===i);if(c.length)return play(c.find(m=>!m.p||m.p==="q"))}
  G.sel=x&&i!==G.sel?i:-1;render()}
 function play(m){stopV();const prev=G.s,sn=san(prev,m);G.snaps.push({s:prev,hist:G.hist.slice(),last:G.last,ulast:G.ulast,fl:G.feed.length});
- G.an=mkAn(prev,m);G.hist.push(sn);G.s=apply(prev,m);G.last=[m.f,m.t];G.sel=-1;G.hint=0;G.hf=G.ht=null;G.busy=true;
+ G.an=mkAn(prev,m);G.hist.push(sn);G.s=apply(prev,m);G.last=[m.f,m.t];G.sel=-1;G.hint=0;G.hf=G.ht=null;if(G.mode==="pvp"){G.user=G.s.t;end();render();return}G.busy=true;
  if(end()){render();return}render();
  setTimeout(()=>{review(prev,m,scoreMoves(prev,2),sn);G.ulast=m.t;render();setTimeout(engineMove,250)},40)}
 function pick(s,lv){const r=scoreMoves(s,lv+1);if(lv===0){const t=r.slice(0,Math.min(5,r.length));return pk(t).m}
@@ -199,21 +244,21 @@ function engineMove(){G.busy=true;render();setTimeout(()=>{const s=G.s,m=pick(s,
 function hintBtn(){if(G.busy||G.over||G.s.t!==G.user)return;const b=scoreMoves(G.s,2)[0].m;G.hint++;G.hf=b.f;
  if(G.hint===1)addFeed("hint",`Look at your ${NAMES[G.s.b[b.f].toLowerCase()]} on ${sq(b.f)}. What can it do, or what is it facing? Tap Hint again to see the move.`);
  else{G.ht=b.t;addFeed("hint",`Try ${san(G.s,b)}: ${why(G.s,b)}.`)}render()}
-function undo(){if(G.busy||!G.snaps.length)return;stopV();const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null});G.feed.length=p.fl;render()}
-function render(){const fl=G.user==="b",ck=inCheck(G.s)?kingSq(G.s.b,G.s.t==="w"):-1,sc=G.sel>=0?(isW(G.s.b[G.sel])?"w":"b"):"",ob=sc&&sc!==G.user,mv=sc?legal({...G.s,t:sc,ep:sc===G.s.t?G.s.ep:-1}).filter(m=>m.f===G.sel).map(m=>m.t):[];let h="";
+function undo(){if(G.busy||!G.snaps.length)return;stopV();const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null});G.feed.length=p.fl;if(G.mode==="pvp")G.user=G.s.t;render()}
+function render(){const fl=G.flip,ck=inCheck(G.s)?kingSq(G.s.b,G.s.t==="w"):-1,sc=G.sel>=0?(isW(G.s.b[G.sel])?"w":"b"):"",ob=sc&&sc!==G.user,mv=sc?legal({...G.s,t:sc,ep:sc===G.s.t?G.s.ep:-1}).filter(m=>m.f===G.sel).map(m=>m.t):[];let h="";
  for(let v=0;v<64;v++){const i=fl?63-v:v,r=i>>3,c=i&7,x=G.s.b[i];let cl="sq "+((r+c)%2?"d":"l");
   if(G.last&&(i===G.last[0]||i===G.last[1]))cl+=" last";if(i===G.sel)cl+=ob?" sel so":" sel";if(i===ck)cl+=" chk";if(i===G.hf||i===G.ht)cl+=" hint";
   if(mv.includes(i))cl+=" mv"+(x?" cp":"")+(ob?" om":"");
   h+=`<div class="${cl}" data-i="${i}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100"><use href="#${x.toLowerCase()}"/></svg>`:""}${(v&7)===0?`<span class="co r">${8-r}</span>`:""}${(v>>3)===7?`<span class="co f">${FL[c]}</span>`:""}</div>`}
  board.innerHTML=h;
- st.textContent=G.over?"Game over":G.busy?"Dr. Howl is thinking…":ob?"Opponent’s possible moves (red)":inCheck(G.s)?"Your move, you’re in check!":"Your move";
+ st.textContent=G.over?"Game over":G.busy?"Dr. Howl is thinking…":ob?"Opponent’s possible moves (red)":G.mode==="pvp"?(G.s.t==="w"?"White":"Black")+" to move"+(inCheck(G.s)?" — check!":""):inCheck(G.s)?"Your move, you’re in check!":"Your move";
  op.textContent=opening(G.hist)?"Opening: "+opening(G.hist):"";
  feed.innerHTML=G.feed.slice().reverse().map(e=>`<div class="fe ${e.tag}"><span class="chip">${CH[e.tag]}</span> ${e.txt}${e.les?`<div class="les">📘 ${LES[e.les]}</div>`:""}</div>`).join("");
- let m="";for(let i=0;i<G.hist.length;i+=2)m+=`<i>${i/2+1}.</i><span>${G.hist[i]}</span><span>${G.hist[i+1]||""}</span>`;mv_.innerHTML=m;mv_.scrollTop=mv_.scrollHeight;runAnim()}
+ let m="";for(let i=0;i<G.hist.length;i+=2)m+=`<i>${i/2+1}.</i><span>${G.hist[i]}</span><span>${G.hist[i+1]||""}</span>`;mv_.innerHTML=m;mv_.scrollTop=mv_.scrollHeight;runAnim();persist()}
 function mkAn(s,m){const W=s.t==="w",a={mv:[{f:m.f,t:m.t}]};if(m.fl==="oo")a.mv.push({f:m.t+1,t:m.t-1});if(m.fl==="ooo")a.mv.push({f:m.t-2,t:m.t+1});
  const cs=m.fl==="ep"?m.t+(W?8:-8):m.t,x=s.b[cs];if(x)a.cap={sq:cs,k:x.toLowerCase(),cls:isW(x)?"pw":"pb"};return a}
 function snd(cap){try{const c=snd.c||(snd.c=new(window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=cap?170:330;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(cap?.2:.1));o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.22)}catch(e){}}
-function runAnim(){const a=G.an;G.an=null;if(!a)return;const fl=G.user==="b",pos=i=>{const v=fl?63-i:i;return[v&7,v>>3]};
+function runAnim(){const a=G.an;G.an=null;if(!a)return;const fl=G.flip,pos=i=>{const v=fl?63-i:i;return[v&7,v>>3]};
  for(const{f,t}of a.mv){const el=board.querySelector(`[data-i="${t}"] .pc`);if(!el)continue;const[fx,fy]=pos(f),[tx,ty]=pos(t);el.style.zIndex=5;
   el.animate([{transform:`translate(${(fx-tx)*109}%,${(fy-ty)*109}%) scale(1.1)`},{transform:"none"}],{duration:300,easing:"cubic-bezier(.3,.7,.3,1)"})}
  if(a.cap){const se=board.querySelector(`[data-i="${a.cap.sq}"]`);if(se){const d=document.createElement("div");d.innerHTML=`<svg class="pc ${a.cap.cls}" viewBox="0 0 100 100"><use href="#${a.cap.k}"/></svg>`;const g=d.firstChild;g.style.cssText="position:absolute;z-index:4;left:4%;top:4%";se.appendChild(g);g.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.4) rotate(25deg)"}],{duration:340,delay:150,fill:"forwards"}).onfinish=()=>g.remove()}}
@@ -242,6 +287,45 @@ if(!TTS)bv.style.display="none";bv.textContent=VO?"🔊":"🔇";
 bv.onclick=()=>{VO=!VO;bv.textContent=VO?"🔊":"🔇";if(VO)spk("Voice on.");else stopV();try{localStorage.setItem("howl-voice",VO?"on":"off")}catch(e){}};
 if(TTS){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;vc.onchange=()=>{VCH=vc.value;try{localStorage.setItem("howl-vname",VCH)}catch(e){}stopV();spk("Good day. I am your chess professor.")}}else vc.style.display="none";
 board.onclick=e=>{const d=e.target.closest(".sq");if(d)click(+d.dataset.i)};
-bh.onclick=hintBtn;bu.onclick=undo;bn.onclick=newGame;sd.onchange=newGame;lv.onchange=()=>{G.lv=+lv.value};
-newGame();
+bh.onclick=hintBtn;bu.onclick=undo;bn.onclick=()=>newGame(G.mode,G.opt);bm.onclick=menu;sd.onchange=()=>newGame("cpu");lv.onchange=()=>{G.lv=+lv.value};
+
+const SET={set:"classic",bg:"1",img:""};try{Object.assign(SET,JSON.parse(localStorage.getItem("howl-set")||"{}"))}catch(e){}
+function applySet(){document.body.dataset.set=SET.set;document.body.dataset.bg=SET.bg;document.body.style.background=SET.bg==="5"&&SET.img?`url(${SET.img}) center/cover fixed`:"";try{localStorage.setItem("howl-set",JSON.stringify(SET))}catch(e){}}
+function persist(){try{if(G.over)localStorage.removeItem("howl-game");else if(G.hist.length)localStorage.setItem("howl-game",JSON.stringify({s:G.s,hist:G.hist,last:G.last,user:G.user,lv:G.lv,mode:G.mode,title:G.title}))}catch(e){}}
+function saved(){try{return JSON.parse(localStorage.getItem("howl-game")||"null")}catch(e){return null}}
+function fen(f){const[p,t,c,ep]=f.split(" "),b=[];for(const ch of p.replace(/\//g,"")){if(/\d/.test(ch))for(let i=0;i<+ch;i++)b.push("");else b.push(ch)}return{b,t,c:c==="-"?"":c,ep:ep&&ep!=="-"?(8-ep[1])*8+FL.indexOf(ep[0]):-1,n:1}}
+const BOTS=[{n:"Rookie Bot",d:"Gentle and forgiving. Makes beginner mistakes you can learn to punish.",lv:0},{n:"Club Bot",d:"Solid and a little tricky. A fair match for most players.",lv:1},{n:"Master Bot",d:"Thinks deeper and punishes every slip.",lv:2},{n:"Tactics Lab",d:"Puzzles: find the checkmate or the fork.",lv:2,z:PZ()},{n:"Endgame Dojo",d:"Practice checkmating with queen or rook.",lv:2,z:EG()}];
+function PZ(){return[["6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1","Puzzle: checkmate in one. Look at the back rank."],["r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1","Puzzle: find the knight fork that wins the rook, with check."],["7k/8/6K1/8/8/8/8/Q7 w - - 0 1","Puzzle: checkmate in one with the queen. Your king helps."]]}
+function EG(){return[["8/8/8/8/8/4k3/8/Q3K3 w - - 0 1","Endgame Dojo: mate with king and queen. Cut the king off, then close in."],["8/8/8/8/8/4k3/8/R3K3 w - - 0 1","Endgame Dojo: mate with king and rook. Keep the rook safe and push the king back."]]}
+const TECH=[
+{n:"Queen’s Gambit",s:"w",l:"d4 d5 c4 e6 Nc3 Nf6",d:"White offers the c-pawn to pull Black’s d-pawn off the center. If Black takes, White regains it and keeps the bigger center.",k:["Fight for e4 and d5","Don’t rush to win the pawn back","Develop knights, then bishops"]},
+{n:"London System",s:"w",l:"d4 d5 Bf4 Nf6 e3 e6",d:"A solid setup you can play against almost anything: bishop to f4 before the pawns lock in.",k:["Bishop to f4 before e3","Knights to f3 and d2, bishop to d3","Aim for c3, then an e4 break"]},
+{n:"English Opening",s:"w",l:"c4 e5 Nc3 Nf6",d:"A flexible flank opening. White controls d5 from the side and chooses a plan later.",k:["Control d5 with the c-pawn and knight","Fianchetto with g3 and Bg2","Stay flexible and transpose if useful"]},
+{n:"Danish Gambit",s:"w",l:"e4 e5 d4 exd4 c3 dxc3",d:"A sharp gambit: sacrifice pawns for fast development and open lines toward the black king.",k:["Bishops aim at f7 and g7","Develop with tempo, don’t defend","Take care: one slow move gives it back"]},
+{n:"Italian Game",s:"w",l:"e4 e5 Nf3 Nc6 Bc4 Bc5",d:"Classic open play: the bishop eyes f7 while White builds a strong center with c3 and d4.",k:["Prepare d4 with c3","Castle early","Watch the f7 square"]},
+{n:"Ruy Lopez",s:"w",l:"e4 e5 Nf3 Nc6 Bb5 a6",d:"The bishop pressures the knight that guards e5. A slow, rich fight for the center.",k:["Retreat Ba4 and keep the pressure","Castle, then c3 and d4","Patience beats early captures"]},
+{n:"Sicilian Defence",s:"b",l:"e4",d:"Black answers e4 with c5, trading a wing pawn for a central one and playing for imbalance.",k:["Play c5, then Nc6 and Nf6","Use the half-open c-file","Counterattack, don’t copy White"]},
+{n:"Caro-Kann",s:"b",l:"e4",d:"A sturdy defence: c6 prepares d5 and keeps Black’s structure healthy with a good bishop.",k:["Play c6, then d5","Bring the light bishop out before e6","Solid first, counterplay later"]}];
+const OV=document.getElementById("ov");
+const bgHtml=()=>`<div class="mbg">${[["n",6,12,0],["q",62,58,3],["r",12,72,6],["b",68,8,9],["p",38,40,12]].map(([k,x,y,d])=>`<svg class="fl pc pw" style="left:${x}%;top:${y}%;animation-delay:-${d}s" viewBox="0 0 100 100"><use href="#${k}"/></svg>`).join("")}</div>`;
+function menu(){const g=saved(),I=[["Continue","Pick up where you left off"],["Pass & Play","Two players, one device"],["Training","Sparring bots and drills"],["Settings","Pieces and backgrounds"],["Pro Techniques","Openings, gambits, systems"]];
+ OV.innerHTML=bgHtml()+`<div class="mc"><div class="logo">${[..."HOWL"].map((c,i)=>`<span style="animation-delay:${i*.09}s">${c}</span>`).join("")}</div><div class="tag">Chess, taught out loud</div>`+I.map(([t,d],i)=>`<button class="mi" data-a="${i}" style="animation-delay:${.7+i*.09}s"${i===0&&!g?" disabled":""}><i>0${i+1}</i><b>${t}</b><small>${i===0&&g?(g.mode==="pvp"?"Pass & Play":g.title||"vs bot")+" · move "+Math.ceil(g.hist.length/2):d}</small></button>`).join("")+"</div>";OV.classList.add("on");OV.scrollTop=0}
+function sub(t,d,b,back){OV.innerHTML=bgHtml()+`<div class="mc sub"><button class="bk" data-a="${back||"menu"}">← Back</button><h2>${t}</h2><p>${d}</p>${b}</div>`}
+function trainScreen(){sub("Training","Pick a tutor bot. Each one comments on every move you make.",BOTS.map((b,i)=>`<button class="tc" data-a="bot" data-i="${i}" style="animation-delay:${i*.06}s"><b>${b.n}</b><span>${b.d}</span></button>`).join(""))}
+function techScreen(){sub("Pro Techniques","Learn the ideas behind famous openings, then practice them against a bot.",TECH.map((t,i)=>`<button class="tc" data-a="tech" data-i="${i}" style="animation-delay:${i*.05}s"><b>${t.n}</b><span>${t.s==="w"?"Play as White":"Play as Black"} · ${t.l.split(" ").slice(0,4).join(" ")}</span></button>`).join(""))}
+function techDetail(i){const t=TECH[i];sub(t.n,t.d,`<div class="tc" style="cursor:default;animation-delay:.05s"><b>Key ideas</b><span>${t.k.map(x=>"• "+x).join("<br>")}</span></div><div class="tc" style="cursor:default;animation-delay:.12s"><b>The line</b><span>${t.l}</span></div><button class="gold" data-a="prac" data-i="${i}">Practice vs bot</button>`,"4")}
+function settings(){const P=[["classic","Classic"],["retro","Retro"],["fantasy","Fantasy"],["matrix","Matrix"]],B=[["1","Midnight"],["2","Forest"],["3","Ember"],["4","Paper"]];
+ sub("Settings","Pick your pieces and a background.",'<div class="sw">'+P.map(([v,n])=>`<div data-a="set" data-v="${v}" class="${SET.set===v?"on":""}"><div data-set="${v}" style="display:flex;justify-content:center"><svg class="pc pw" viewBox="0 0 100 100"><use href="#n"/></svg><svg class="pc pb" viewBox="0 0 100 100"><use href="#n"/></svg></div>${n}</div>`).join("")+'</div><div class="sw">'+B.map(([v,n])=>`<div data-a="bg" data-v="${v}" class="${SET.bg===v?"on":""}"><div class="bgp" data-bg="${v}"></div>${n}</div>`).join("")+`<div data-a="img" class="${SET.bg==="5"?"on":""}"><div class="bgp" style="${SET.img?`background:url(${SET.img}) center/cover`:"background:#222"}"></div>My image</div></div><input type="file" accept="image/*" id="fi" hidden>`);
+ fi.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);SET.img=c.toDataURL("image/jpeg",.7);SET.bg="5";applySet();settings()};im.src=r.result};if(fi.files[0])r.readAsDataURL(fi.files[0])}}
+function bot(i){const b=BOTS[i],o={user:"w",lv:b.lv,title:b.n};if(b.z){const p=pk(b.z);o.s=fen(p[0]);o.msg=p[1]}else o.msg=`${b.n} here. ${b.d} You play White. Your move!`;OV.classList.remove("on");newGame("cpu",o)}
+function prac(i){const t=TECH[i],h=[];let s=init();for(const x of t.l.split(" ")){const m=legal(s).find(y=>san(s,y).replace(/[+#]/g,"")===x);if(!m)break;h.push(san(s,m));s=apply(s,m)}
+ OV.classList.remove("on");newGame("cpu",{s,hist:h,user:t.s,lv:1,title:t.n,msg:`Practicing the ${t.n}. ${t.k[0]}. Your move!`})}
+function act(a,d){if(a==="menu")return menu();
+ if(a==="0"){const g=saved();if(!g)return;OV.classList.remove("on");newGame(g.mode,{s:g.s,hist:g.hist,last:g.last,user:g.user,lv:g.lv,title:g.title,msg:"Welcome back! Here’s where we left off."});if(g.mode!=="pvp")G.opt={user:g.user,lv:g.lv};else G.opt=undefined;return}
+ if(a==="1"){OV.classList.remove("on");return newGame("pvp")}
+ if(a==="2")return trainScreen();if(a==="3")return settings();if(a==="4")return techScreen();
+ if(a==="bot")return bot(+d.i);if(a==="tech")return techDetail(+d.i);if(a==="prac")return prac(+d.i);
+ if(a==="set"){SET.set=d.v;applySet();return settings()}if(a==="bg"){SET.bg=d.v;applySet();return settings()}if(a==="img")fi.click()}
+OV.onclick=e=>{const t=e.target.closest("[data-a]");if(t&&!t.disabled)act(t.dataset.a,t.dataset)};
+applySet();newGame();menu();
 </script></body></html>

@@ -7,7 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dr. Howl">
 <meta name="theme-color" content="#1b3326">
-<title>Dr. Howl — Free Chess Coach</title>
+<link rel="manifest" href="manifest.json">
+<title>Dr. Howl’s Chess</title>
 <style>
 :root{--bg:#f6f4ef;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#e2dfd6;--ac:#3b6e4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171715;--card:#22221f;--tx:#ecebe6;--mut:#9a988f;--bd:#34332f;--ac:#7fc394}}
@@ -44,7 +45,7 @@ button,select{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid v
 button:active{transform:scale(.97)}#bh{background:var(--ac);color:#fff;border-color:var(--ac)}
 label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
-#feed{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+#feed{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
 .fe{border-left:4px solid var(--bd);padding:6px 10px;background:rgba(127,127,127,.07);border-radius:0 8px 8px 0}
 .chip{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:4px}
 .best{border-color:#2f9e5a}.best .chip{color:#2f9e5a}.good{border-color:#5b8def}.good .chip{color:#5b8def}
@@ -128,11 +129,41 @@ body{background-attachment:fixed;background-size:cover}
 .cf{position:absolute;top:-20px;height:14px;border-radius:2px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(112vh) rotate(900deg)}}
 .sn{position:absolute;top:-30px;color:#fff;opacity:.85;animation:fall2 linear infinite}@keyframes fall2{to{transform:translateY(112vh) translateX(40px) rotate(360deg)}}
 .fxb{display:flex;gap:8px;justify-content:center;position:relative}.fxb button{background:#ffffff22;border:1px solid #ffffff44;color:#fff;border-radius:10px;padding:10px 14px;font:600 14px system-ui}.fxb button:first-child{background:#c9a25a;color:#1a1304;border-color:#c9a25a}
+
+.fe .mo{margin-top:6px;font-size:13px;line-height:1.5}.sh2{margin-top:6px;padding:4px 10px;font-size:12px;border-radius:14px}.lg{font:11px system-ui;color:var(--mut);text-align:center;margin:-4px 0 8px}.lg i{display:inline-block;width:10px;height:3px;margin:0 4px 2px 8px}
+.ti{width:100%;box-sizing:border-box;background:#ffffff10;border:1px solid #ffffff22;border-radius:10px;color:#ece9e0;padding:12px;font:15px system-ui;margin-bottom:12px}
+
+#pro,#cf{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55)}#pro.on,#cf.on{display:flex}
+.pbox{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:18px;text-align:center;font:600 16px system-ui;box-shadow:0 10px 40px rgba(0,0,0,.4);animation:pp2 .25s}@keyframes pp2{from{transform:scale(.85);opacity:0}}
+.pr{display:flex;gap:10px;margin-top:14px;justify-content:center}.pr button{min-width:64px;height:64px;border-radius:12px;font:600 16px system-ui}.pr .pc{width:52px;height:52px}.pr.c button{height:44px;min-width:92px}.pr.c button:first-child{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cap{display:flex;align-items:center;min-height:24px;margin:4px 0;flex-wrap:wrap}.cap .pc{width:20px;height:20px;margin-right:-7px;filter:none}.cap b{margin-left:14px;background:var(--card);color:var(--tx);padding:1px 7px;border-radius:8px;font:600 12px system-ui}
+#board{position:relative}.barw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;animation:fadeIn .4s}
+[data-set=mech] .pw use{fill:url(#gst);stroke:#2b3138;stroke-width:3}[data-set=mech] .pb use{fill:url(#gbr);stroke:#000;stroke-width:3}[data-set=mech] .pw{color:#e8751a}[data-set=mech] .pb{color:#ffb347}[data-set=mech] .pc{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.brand{position:relative;margin:3vh 0 10px}.crest{width:min(80%,270px);display:block;overflow:visible}
+.crest .glow{animation:mp 4s ease-in-out infinite}@keyframes mp{50%{opacity:.34}}.crest .st{animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.15}}
+.crest .wolf{transform-origin:30px 150px;transform-box:view-box;opacity:0;animation:up .9s .2s forwards,wob 6s 1.2s ease-in-out infinite}@keyframes wob{50%{transform:rotate(-3deg)}}
+.crest .rg{transform-origin:140px 26px;transform-box:view-box;opacity:0;animation:rg 2.4s ease-out 1.2s infinite}@keyframes rg{from{transform:scale(.5);opacity:.9}to{transform:scale(3);opacity:0}}
+.bn1{font:italic 400 26px Georgia,serif;color:#c9a25a;letter-spacing:.08em;margin:8px 0 0;opacity:0;animation:up .8s .5s forwards}
+.bn2{display:flex;font:700 58px Georgia,serif;letter-spacing:.1em;line-height:1.05}
+.bn2 span{opacity:0;transform:translateY(30px);background:linear-gradient(100deg,#8c6a2b 0%,#f6e7b4 30%,#c9a25a 50%,#fff3c4 70%,#8c6a2b 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .7s cubic-bezier(.2,.8,.2,1) forwards,shn 4s linear infinite}@keyframes shn{to{background-position:-250% 0}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#eadfc4"/><stop offset="1" stop-color="#c9b690"/></linearGradient>
 <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a6a72"/><stop offset=".5" stop-color="#2e2e34"/><stop offset="1" stop-color="#101012"/></linearGradient>
 <linearGradient id="gfw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".6" stop-color="#f0c640"/><stop offset="1" stop-color="#b8860b"/></linearGradient><linearGradient id="gfb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5fe0"/><stop offset=".6" stop-color="#3a1d78"/><stop offset="1" stop-color="#150833"/></linearGradient>
+<linearGradient id="gst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9fb"/><stop offset=".55" stop-color="#aab3bd"/><stop offset="1" stop-color="#626a73"/></linearGradient><linearGradient id="gbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d6168"/><stop offset=".6" stop-color="#26292e"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+<symbol id="m_p" viewBox="0 0 100 100"><circle cx="50" cy="30" r="13"/><circle cx="50" cy="30" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 46h24l5 26H33z"/><rect x="26" y="72" width="48" height="14" rx="3"/><path d="M42 58h16" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+<symbol id="m_r" viewBox="0 0 100 100"><path d="M26 20h12v10h8V20h8v10h8V20h12v22H26z"/><path d="M32 42h36v32H32z"/><rect x="24" y="74" width="52" height="12" rx="3"/><circle cx="42" cy="56" r="3" fill="currentColor" stroke="none"/><circle cx="58" cy="56" r="3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="m_b" viewBox="0 0 100 100"><path d="M50 10l17 30-9 14H42l-9-14z"/><path d="M50 22v22" fill="none" stroke="currentColor" stroke-width="3"/><rect x="36" y="54" width="28" height="9" rx="2"/><path d="M40 63h20l5 10H35z"/><rect x="26" y="73" width="48" height="13" rx="3"/></symbol>
+<symbol id="m_n" viewBox="0 0 100 100"><path d="M28 86L30 58L44 44L36 40L40 24L54 14L56 26L74 32L82 54L78 86Z"/><circle cx="54" cy="36" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M36 48l9 4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="24" y="76" width="56" height="12" rx="3"/></symbol>
+<symbol id="m_q" viewBox="0 0 100 100"><path d="M24 72L16 30L34 46L50 18L66 46L84 30L76 72Z"/><circle cx="16" cy="28" r="4"/><circle cx="50" cy="14" r="4"/><circle cx="84" cy="28" r="4"/><circle cx="50" cy="56" r="8" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="74" width="52" height="13" rx="3"/></symbol>
+<symbol id="m_k" viewBox="0 0 100 100"><rect x="45" y="4" width="10" height="28"/><rect x="36" y="12" width="28" height="9"/><path d="M30 74L24 44L38 34H62L76 44L70 74Z"/><circle cx="50" cy="54" r="7" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="74" width="52" height="13" rx="3"/></symbol>
+<symbol id="f_p" viewBox="0 0 100 100"><path d="M50 12c9 9 10 17 4 25 9 4 13 15 13 35H33c0-20 4-31 13-35-6-8-5-16 4-25z"/><path d="M24 88q0-12 12-14h28q12 2 12 14z"/><circle cx="50" cy="30" r="2.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="f_r" viewBox="0 0 100 100"><path d="M24 14L33 26V36H41V22L50 10L59 22V36H67V26L76 14V46H24Z"/><path d="M30 46h40l4 28H26z"/><path d="M24 88q0-12 12-14h28q12 2 12 14z"/><path d="M50 54v12" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="f_b" viewBox="0 0 100 100"><path d="M50 6C56 22 70 34 68 50c-1 6-5 10-7 12H39c-2-2-6-6-7-12-2-16 12-28 18-44z"/><circle cx="50" cy="36" r="5" fill="currentColor" stroke="none"/><path d="M36 62h28l4 12H32z"/><path d="M24 88q0-12 12-14h28q12 2 12 14z"/></symbol>
+<symbol id="f_n" viewBox="0 0 100 100"><path d="M30 86c0-20 4-32 14-42l-10-2 8-8-2-16 12 8 8-12 4 14c14 4 22 20 20 36l-2 22z"/><path d="M24 88q0-12 12-14h28q12 2 12 14z"/><circle cx="56" cy="38" r="3" fill="currentColor" stroke="none"/></symbol>
+<symbol id="f_q" viewBox="0 0 100 100"><path d="M22 74L14 28l18 14 8-24 10 22 10-22 8 24 18-14-8 46z"/><circle cx="14" cy="26" r="3.5"/><circle cx="40" cy="14" r="3.5"/><circle cx="60" cy="14" r="3.5"/><circle cx="86" cy="26" r="3.5"/><circle cx="50" cy="56" r="5" fill="currentColor" stroke="none"/><path d="M24 88q0-12 12-14h28q12 2 12 14z"/></symbol>
+<symbol id="f_k" viewBox="0 0 100 100"><path d="M46 4h8v10h10v8H54v8h-8v-8H36v-8h10z"/><path d="M26 74L20 44c0-12 14-18 30-12 16-6 30 0 30 12l-6 30z"/><path d="M24 88q0-12 12-14h28q12 2 12 14z"/><circle cx="50" cy="54" r="5" fill="currentColor" stroke="none"/></symbol>
 <symbol id="p" viewBox="0 0 100 100"><circle cx="50" cy="30" r="12"/><path d="M40 72Q42 56 44 45h12Q58 56 60 72Z"/><path d="M28 86q0-10 10-14h24q10 4 10 14z"/></symbol>
 <symbol id="r" viewBox="0 0 100 100"><path d="M28 22h12v8h6v-8h8v8h6v-8h12v22H28z"/><path d="M34 44h32l3 26H31z"/><path d="M26 86q0-10 8-14h32q8 4 8 14z"/><path d="M34 54h32" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="b" viewBox="0 0 100 100"><circle cx="50" cy="14" r="5"/><path d="M50 20C64 30 68 42 62 52c-2 3-4 4-4 6H42c0-2-2-3-4-6-6-10-2-22 12-32z"/><path d="M36 58h28v8H36z"/><path d="M40 66h20l4 8H36z"/><path d="M26 86q0-10 10-12h28q10 2 10 12z"/><path d="M54 30l-8 14" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
@@ -151,13 +182,13 @@ body{background-attachment:fixed;background-size:cover}
  <button id="bv" class="ic" title="Voice"></button>
  <div hidden><select id="sd"><option value="w">White</option><option value="b">Black</option></select><select id="lv"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option></select></div>
 </div>
-  <div id="board"></div>
+  <div class="cap" id="ct"></div><div id="board"></div><div class="cap" id="cb"></div>
   <div class="card coach"><div class="ch"><span>Coach</span><select id="vc" title="Voice"></select></div><div id="feed"></div></div>
  </div>
  <div><div class="card"><h2>Moves</h2><div id="mv"></div></div></div>
 </div>
 <div id="ov"></div>
-<div id="fx"></div>
+<div id="fx"></div><div id="pro"></div><div id="cf"></div>
 <script>
 const V={p:100,n:320,b:330,r:500,q:900,k:0},NAMES={p:"pawn",n:"knight",b:"bishop",r:"rook",q:"queen",k:"king"};
 const GL={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"},FL="abcdefgh",INF=1e6,MATE=1e5;
@@ -230,74 +261,119 @@ const P={best:["Excellent find!","Precisely!","That’s the move I’d play."],g
 const pk=a=>a[Math.random()*a.length|0];
 let G;
 function newGame(mode,o){o=o||{};stopV();fxOff();const cpu=mode!=="pvp",user=o.user||(cpu?sd.value:"w"),lvl=o.lv!==undefined?o.lv:+lv.value;
- G={s:o.s||init(),hist:o.hist?o.hist.slice():[],last:o.last||null,ulast:-1,over:false,user,lv:lvl,mode:cpu?"cpu":"pvp",flip:cpu&&user==="b",snaps:[],seen:new Set(),busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[],title:o.title||"",opt:o};
+ G={s:o.s||init(),hist:o.hist?o.hist.slice():[],last:o.last||null,ulast:-1,over:false,user,lv:lvl,mode:cpu?"cpu":"pvp",flip:cpu&&user==="b",snaps:[],keys:[],book:o.book?{m:o.book.m,i:o.book.i}:null,devMsg:null,boot:!!o.boot,seen:new Set(),said:new Set(),causes:{},tags:{},busy:false,sel:-1,hint:0,hf:null,ht:null,feed:[],title:o.title||"",opt:o};
  if(cpu){sd.value=user;lv.value=lvl}for(const e of[bh,sd,lv])e.style.display=cpu?"":"none";
  addFeed("info",o.msg||(cpu?"Hi, I’m Dr. Howl 🐺. Make a move and I’ll comment on every one, then show you the technique behind it. Tap any piece, yours or mine, to see where it can go. Stuck? Tap Hint.":"Pass and play! White moves first. Tap any piece to see where it can go."));
- if(cpu&&!G.over&&G.s.t!==G.user)engineMove();else render()}
-function addFeed(tag,txt,les){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les});spk(txt);if(les)spk("Lesson. "+LES[les],1)}
+ if(cpu&&!G.over&&G.s.t!==G.user)engineMove();else{guide();render()}}
+function addFeed(tag,txt,les,x){if(les&&G.seen.has(les)&&les!=="hanging")les="";if(les)G.seen.add(les);G.feed.push({tag,txt,les,...x});spk(txt+(x&&x.more?" "+x.more.split(". ").slice(0,2).join(". "):""));if(les)spk("Lesson. "+LES[les],1)}
+const NMS=()=>SET.name&&Math.random()<.4?SET.name+", ":"";
+const VN={100:"pawn",320:"knight",330:"bishop",500:"rook",900:"queen"};
+const CT={hang:"leaving pieces unprotected",fork:"walking into forks",tactic:"missing your opponent’s forcing reply",missed:"overlooking free material",pos:"neglecting development and king safety",mate:"missing checkmate patterns",allowmate:"lapses in king safety"};
+const PR={mate:"Before every move, list all checks, captures and threats, in that order.",hang:"Before you let go of a piece, ask: who attacks it, and who protects it? Blunder-check every move.",fork:"Watch for squares where one enemy piece can attack two of yours at once.",tactic:"Look one move deeper: after my move, what is the most forcing reply?",missed:"First look for loose enemy pieces, then improve your own position.",pos:"In quiet positions strategy decides: develop, claim the center, castle.",allowmate:"Your king’s safety comes first. Count the squares around it."};
+let ST={};try{ST=JSON.parse(localStorage.getItem("howl-stats")||"{}")}catch(e){}
+function bump(c){ST[c]=(ST[c]||0)+1;try{localStorage.setItem("howl-stats",JSON.stringify(ST))}catch(e){}}
+function mat(s){let v=0;for(const x of s.b)if(x&&x!=="k"&&x!=="K")v+=isW(x)?V[x.toLowerCase()]:-V[x.toLowerCase()];return v}
+function pvLine(s,f,pl){const line=[san(s,f)],mv=[f],sts=[];let q=apply(s,f);sts.push(q);for(let i=0;i<pl;i++){const r=scoreMoves(q,2);if(!r.length)break;line.push(san(q,r[0].m));mv.push(r[0].m);q=apply(q,r[0].m);sts.push(q)}return{line,mv,sts,end:q}}
+function attv(b,sq,by){const r=sq>>3,c=sq&7,W=by==="w",own=x=>x&&isW(x)===W;let m=0;const u=k=>{const v=k==="k"?20000:V[k];if(!m||v<m)m=v};
+ const pr=W?r+1:r-1;for(const dc of[-1,1]){const cc=c+dc;if(pr>=0&&pr<8&&cc>=0&&cc<8&&b[pr*8+cc]===(W?"P":"p"))u("p")}
+ const ch=(D,set,sl)=>{for(const[dr,dc]of D){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){const x=b[rr*8+cc];if(x){if(own(x)&&set.includes(x.toLowerCase()))u(x.toLowerCase());break}if(!sl)break;rr+=dr;cc+=dc}}};
+ ch(ND,"n",0);ch(KD,"k",0);ch(BD,"bq",1);ch(RD,"rq",1);return m}
+function loose(n,uc,oc){const out=[];for(let i=0;i<64;i++){const x=n.b[i];if(!x||isW(x)!==(uc==="w")||x.toLowerCase()==="k")continue;const a=attv(n.b,i,oc);if(!a)continue;const k=x.toLowerCase();if(!att(n.b,i,uc))out.push({i,k,why:"undefended"});else if(a<V[k])out.push({i,k,why:"attacked by a "+VN[a]})}return out.sort((p,q)=>V[q.k]-V[p.k])}
+function feat(s,c){let dev=0,cen=0;const W=c==="w";for(let i=0;i<64;i++){const x=s.b[i];if(!x||isW(x)!==W)continue;const k=x.toLowerCase();if((k==="n"||k==="b")&&(i>>3)!==(W?7:0))dev++;if([27,28,35,36].includes(i)&&"pnb".includes(k))cen+=2}
+ for(const q of[27,28,35,36])if(att(s.b,q,c))cen++;const kc=s.b.indexOf(W?"K":"k"),home=(kc>>3)===(W?7:0),kf=kc&7,rights=W?/[KQ]/.test(s.c):/[kq]/.test(s.c);
+ return{dev,cen,ks:home&&(kf===6||kf===2)?1:rights?0:-1,mob:pseudo({...s,t:c,ep:-1}).length}}
+function miniHtml(o){const{s,fl,ar}=o,u=miniHtml.n=(miniHtml.n||0)+1;let h="";
+ for(let v=0;v<64;v++){const q=fl?63-v:v,r=q>>3,c=q&7,x=s.b[q];h+=`<div class="sq ${(r+c)%2?"d":"l"}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100">${U(x.toLowerCase())}</svg>`:""}</div>`}
+ const P=q=>{const v=fl?63-q:q;return[(v&7)+.5,(v>>3)+.5]};
+ const A=ar.map((a,i)=>{const[x1,y1]=P(a.f),[x2,y2]=P(a.t),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);return`<marker id="m${u}_${i}" markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" orient="auto"><path d="M0 0L3 1.5 0 3z" fill="${a.c}"/></marker><line x1="${x1}" y1="${y1}" x2="${x2-dx/L*.35}" y2="${y2-dy/L*.35}" stroke="${a.c}" stroke-width=".26" stroke-linecap="round" marker-end="url(#m${u}_${i})" opacity=".92"/>`}).join("");
+ return`<div class="mini" style="width:min(100%,250px)" data-set="${SET.set}" data-board="${SET.board}"><div class="mg">${h}</div><svg class="arw" viewBox="0 0 8 8">${A}</svg></div><div class="lg"><i style="background:#ff6b6b"></i>your move<i style="background:#6ea8ff"></i>your move (ok)<i style="background:#f5c542"></i>better</div>`}
 function review(s,m,an,sn){const key=x=>x.f+"-"+x.t+(x.p||""),bst=an[0],mine=an.find(a=>key(a.m)===key(m)),loss=bst.sc-mine.sc,isBest=key(bst.m)===key(m);
  const tag=an.length===1?"forced":isBest||loss<=8?"best":loss<=40?"good":loss<=100?"inaccuracy":loss<=250?"mistake":"blunder";
- const k=s.b[m.f].toLowerCase(),cap=s.b[m.t]||(m.fl==="ep"?"p":""),n=apply(s,m);let txt="",les="";
- if(loss>40){const rp=scoreMoves(n,2)[0];
-  if(bst.sc>=MATE-50&&mine.sc<MATE-50)txt=`You missed a forced checkmate: ${san(s,bst.m)}!`;
-  else{const rr=rp.m,rs=san(n,rr),rc=n.b[rr.t],nn=apply(n,rr);
-   if(!legal(nn).length&&inCheck(nn))txt=`That allows ${rs}, checkmate.`;
-   else if(rc){txt=`That leaves your ${NAMES[rc.toLowerCase()]} on ${sq(rr.t)} capturable: ${rs}.`;les="hanging"}
-   else txt=`It hands your opponent the initiative (${rs} is strong now).`;
-   txt+=` Better was ${san(s,bst.m)}: ${why(s,bst.m)}.`}}
+ const uc=s.t,oc=uc==="w"?"b":"w",sg=uc==="w"?1:-1,k=s.b[m.f].toLowerCase(),cap=s.b[m.t]||(m.fl==="ep"?"p":""),n=apply(s,m),nm=NMS(),bad=loss>40;
+ const pu=pvLine(s,m,2),pb=isBest?pu:pvLine(s,bst.m,2),bs=san(s,bst.m),gu=(mat(pu.end)-mat(s))*sg,gb=(mat(pb.end)-mat(s))*sg;
+ const sy=a=>{const f=a.filter(x=>!G.said.has(x)),c=pk(f.length?f:a);G.said.add(c);return c};
+ const HD={best:[`${nm}${sn} is the move a master would find.`,`Beautiful. ${sn} is exactly right.`,`Precisely! ${sn} does everything this position asks.`,`Bravo. ${sn} is also my first choice.`],
+  good:[`${nm}${sn} is sound, though there was a sharper idea.`,`A sensible choice. Nothing wrong with ${sn}.`,`Good. ${sn} keeps the balance.`],
+  inaccuracy:[`Mm, ${sn} is a little imprecise.`,`${nm}${sn} is playable, but it lets your opponent off the hook.`,`Careful. ${sn} gives away part of your advantage.`],
+  mistake:[`Ah, ${nm}${sn} is a mistake.`,`I must stop you. ${sn} costs you something real.`,`${sn}? Moves like this decide games.`],
+  blunder:[`Oh dear. ${sn} is a serious blunder.`,`${nm}look again. ${sn} throws the position away.`,`Stop. ${sn} loses material by force.`],
+  forced:["Only move. Well found.","Forced, and you found it."]};
+ let head=sy(HD[tag]),parts=[],les="",cause="";
+ if(bad){const r1=pu.mv[1],c1=r1&&pu.sts[0].b[r1.t],LP=loose(n,uc,oc),was=loose(s,uc,oc);
+  if(bst.sc>=MATE-50&&mine.sc<MATE-50){cause="mate";les="check";head=sy(["There was a forced checkmate here.",`${nm}look again: checkmate was on the board.`]);parts.push(`You had a forced checkmate: ${pb.line.join(" ")}.`)}
+  else if(mine.sc<=-MATE+50||(r1&&/#/.test(pu.line[1]||""))){cause="allowmate";parts.push(`After ${pu.line.join(" ")} your king is mated.`)}
+  else if(c1&&LP.some(e=>e.i===r1.t)){const e=LP.find(x=>x.i===r1.t),kn=NAMES[e.k],wl=was.some(x=>x.i===e.i);cause="hang";les="hanging";
+   parts.push(e.i===m.t?`You put your ${kn} on ${sq(e.i)}, where it is ${e.why}, and ${pu.line[1]} takes it.`:wl?`Your ${kn} on ${sq(e.i)} was already ${e.why}, and this move did nothing about it. ${pu.line[1]} wins it.`:`${sn} left your ${kn} on ${sq(e.i)} ${e.why}. ${pu.line[1]} wins it.`)}
+  else if(r1&&forks(n,r1).length>1){cause="fork";les="fork";parts.push(`${pu.line[1]} forks your ${[...new Set(forks(n,r1))].map(a=>NAMES[a]).join(" and ")}, and you cannot save both.`)}
+  else if(gu<=-90){cause="tactic";parts.push(`The point is ${pu.line.join(" ")}, which costs you about ${Math.round(-gu/100)} point${-gu>150?"s":""} of material.`)}
+  else if(gb-gu>=90){cause="missed";parts.push(`You could have won material with ${pb.line.join(" ")}.`)}
+  else{const fb=feat(pb.sts[0],uc),fu=feat(n,uc);
+   if(fb.ks>fu.ks){cause="pos";les="castle";parts.push("Your king is left in the center while the better move would have secured it.")}
+   else if(fb.dev>fu.dev){cause="pos";les="develop";parts.push("You are falling behind in development; every piece still at home is a piece not fighting.")}
+   else if(fb.cen>fu.cen){cause="pos";les="center";parts.push("You are giving up control of the center, the heart of the board.")}
+   else if(fb.mob-fu.mob>=4){cause="pos";parts.push("Your pieces become less active; the better move keeps more squares open for them.")}
+   else{cause="tactic";parts.push(`Your opponent gets a strong answer: ${pu.line.slice(0,2).join(" ")}.`)}}
+  parts.push(`Better was ${bs}: ${why(s,bst.m)}. ${pb.line.length>1?"The idea: "+pb.line.join(" ")+".":""}`,PR[cause]);
+  bump(cause);G.causes[cause]=(G.causes[cause]||0)+1;
+  if(G.causes[cause]===2)parts.push(`That is the second time this game: ${CT[cause]}. Make a habit of fixing it.`);else if(ST[cause]>=6&&ST[cause]%3===0)parts.push(`Across your games, ${CT[cause]} keeps coming back. Drill it in the Tactics Lab.`)}
  else{const f=forks(s,m);
-  if(f.length>1){txt=`${sn} forks the ${f.map(a=>NAMES[a]).join(" and ")}!`;les="fork"}
-  else{txt=`${sn}: ${why(s,m)}.`;
-   if(m.fl==="oo"||m.fl==="ooo")les="castle";else if(inCheck(n))les="check";
-   else if(k==="q"&&s.n<=5&&!cap){txt+=" Careful, early queen moves invite attacks.";les="queen"}
-   else if(k!=="p"&&G.ulast===m.f&&!cap&&s.n<=10){txt+=" That’s the same piece again; a new piece joining is usually better.";les="twice"}
-   else if(k==="n"&&((m.t&7)===0||(m.t&7)===7)){txt+=" A knight on the edge is a weak knight.";les="rim"}
-   else if(k==="p"&&[27,28,35,36].includes(m.t))les="center";
-   else if("nb".includes(k)&&s.n<=10&&(m.f>>3)===(s.t==="w"?7:0))les="develop";
-   else if(cap&&(s.t==="w"?1:-1)*ev(n)>=250)les="trade";
-   else if(!G.seen.has("endgame")&&n.b.filter(x=>x&&!"pPkK".includes(x)).length<=4)les="endgame"}}
- addFeed(tag,`${pk(P[tag])} ${txt}`,les)}
+  if(f.length>1){head=`${sn} forks the ${[...new Set(f)].map(a=>NAMES[a]).join(" and ")}!`;les="fork";parts.push("A fork works because your opponent can only answer one threat at a time.")}
+  else parts.push(`Why it works: ${why(s,m)}.`);
+  if(m.fl==="oo"||m.fl==="ooo")les=les||"castle";else if(inCheck(n))les=les||"check";
+  else if(k==="q"&&s.n<=5&&!cap){parts.push("But early queen moves invite attacks, so be careful.");les="queen"}
+  else if(k!=="p"&&G.ulast===m.f&&!cap&&s.n<=10){parts.push("That is the same piece again; a new piece joining the game is usually better.");les="twice"}
+  else if(k==="n"&&((m.t&7)===0||(m.t&7)===7)){parts.push("A knight on the edge is a weak knight.");les="rim"}
+  else if(k==="p"&&[27,28,35,36].includes(m.t))les=les||"center";
+  else if("nb".includes(k)&&s.n<=10&&(m.f>>3)===(uc==="w"?7:0))les=les||"develop";
+  else if(cap&&sg*ev(n)>=250)les=les||"trade";
+  else if(!G.seen.has("endgame")&&n.b.filter(x=>x&&!"pPkK".includes(x)).length<=4)les="endgame";
+  if(pu.line[1])parts.push(`Expect ${pu.line[1]} in reply.`);
+  if(tag==="good")parts.push(`The sharper try was ${bs}: ${why(s,bst.m)}.`)}
+ G.tags[tag]=(G.tags[tag]||0)+1;
+ addFeed(tag,head,les,{more:parts.join(" "),mini:tag==="best"||tag==="forced"?null:{s,fl:G.flip,ar:[{f:m.f,t:m.t,c:bad?"#ff6b6b":"#6ea8ff"}].concat(isBest?[]:[{f:bst.m.f,t:bst.m.t,c:"#f5c542"}])}})}
+function summary(){const t=G.tags||{},tot=Object.values(t).reduce((a,b)=>a+b,0);if(tot<3)return;const top=Object.entries(G.causes||{}).sort((a,b)=>b[1]-a[1])[0];
+ addFeed("info",`${SET.name?SET.name+", here":"Here"} is my verdict on your play: ${t.best||0} best moves, ${t.good||0} good, ${t.inaccuracy||0} inaccuracies, ${t.mistake||0} mistakes, ${t.blunder||0} blunders.`+(top?` Your main theme to work on: ${CT[top[0]]}. ${PR[top[0]]||""}`:" Clean play. Well done."))}
 function say(s,m,sn){const n=apply(s,m),x=s.b[m.t];if(!legal(n).length&&inCheck(n))return`${sn}. Checkmate!`;let r;
  if(m.fl==="oo"||m.fl==="ooo")r="I castle to keep my king safe.";
  else if(x)r=`I take your ${NAMES[x.toLowerCase()]} on ${sq(m.t)}.`;
  else if(inCheck(n))r="Check!";
  else{const a=[...new Set(attacks(s,m))].filter(k=>k!=="p");r=a.length?`That eyes your ${a.map(k=>NAMES[k]).join(" and ")}.`:s.n<=8?"I’m getting my pieces into play.":"A quiet, improving move."}
  return`${sn}: ${r}`}
-function end(){if(legal(G.s).length)return false;G.over=true;G.busy=false;const ck=inCheck(G.s),ut=G.s.t===G.user;if(G.mode==="pvp"){addFeed("info",ck?`Checkmate! ${G.s.t==="w"?"Black":"White"} wins. 🎉`:"Stalemate, it’s a draw.");setTimeout(()=>fx(ck?"win":"draw",ck?`${G.s.t==="w"?"Black":"White"} wins the game`:"Neither side can win. ½–½",G.s.t==="w"?"pb":"pw"),900);return true}
- if(ck)addFeed("info",ut?"Checkmate, I got you this time. Tap Undo to try again, or start a new game. Check my notes above to see where it turned.":"Checkmate! You won. 🎉 Nicely played.");
+function end(){(G.keys=G.keys||[]).push(pkey(G.s));const dw=drawWhy();if(dw){G.over=true;G.busy=false;addFeed("info",dw+" The game is drawn.");summary();setTimeout(()=>fx("draw",dw+" ½–½",null,"Draw"),900);return true}if(legal(G.s).length)return false;G.over=true;G.busy=false;const ck=inCheck(G.s),ut=G.s.t===G.user;if(G.mode==="pvp"){addFeed("info",ck?`Checkmate! ${G.s.t==="w"?"Black":"White"} wins. 🎉`:"Stalemate, it’s a draw.");setTimeout(()=>fx(ck?"win":"draw",ck?`${G.s.t==="w"?"Black":"White"} wins the game`:"Neither side can win. ½–½",G.s.t==="w"?"pb":"pw"),900);return true}
+ summary();if(ck)addFeed("info",ut?"Checkmate, I got you this time. Tap Undo to try again, or start a new game. Check my notes above to see where it turned.":"Checkmate! You won. 🎉 Nicely played.");
  else addFeed("info","Stalemate, it’s a draw.","stale");setTimeout(()=>fx(!ck?"draw":ut?"lose":"win",!ck?"Neither side can win. ½–½":ut?"The bot wins this one. Review it and try again.":"You won. Well played!",G.user==="w"?"pw":"pb"),900);return true}
 function click(i){if(G.busy)return;const x=G.s.b[i],me=G.user==="w",live=!G.over&&G.s.t===G.user;
- if(live&&G.sel>=0&&isW(G.s.b[G.sel])===me){const c=legal(G.s).filter(m=>m.f===G.sel&&m.t===i);if(c.length)return play(c.find(m=>!m.p||m.p==="q"))}
+ if(live&&G.sel>=0&&isW(G.s.b[G.sel])===me){const c=legal(G.s).filter(m=>m.f===G.sel&&m.t===i);if(c.length){if(c.length>1&&c[0].p)return askPromo(c);return play(c[0])}}
  G.sel=x&&i!==G.sel?i:-1;render()}
-function play(m){stopV();const prev=G.s,sn=san(prev,m);G.snaps.push({s:prev,hist:G.hist.slice(),last:G.last,ulast:G.ulast,fl:G.feed.length});
+function play(m){stopV();const prev=G.s,sn=san(prev,m);bookStep(sn);G.snaps.push({s:prev,hist:G.hist.slice(),last:G.last,ulast:G.ulast,fl:G.feed.length,keys:(G.keys||[]).slice()});
  G.an=mkAn(prev,m);G.hist.push(sn);G.s=apply(prev,m);G.last=[m.f,m.t];G.sel=-1;G.hint=0;G.hf=G.ht=null;if(G.mode==="pvp"){G.user=G.s.t;end();render();return}G.busy=true;
  if(end()){render();return}render();
- setTimeout(()=>{review(prev,m,scoreMoves(prev,2),sn);G.ulast=m.t;render();setTimeout(engineMove,250)},40)}
-function pick(s,lv){const r=scoreMoves(s,lv+1);if(lv===0){const t=r.slice(0,Math.min(5,r.length));return pk(t).m}
+ setTimeout(()=>{review(prev,m,scoreMoves(prev,2),sn);G.ulast=m.t;if(G.devMsg){addFeed("info",G.devMsg);G.devMsg=null}render();setTimeout(engineMove,250)},40)}
+function pick(s,lv){const bk=bookMove(s);if(bk)return bk;const r=scoreMoves(s,lv+1);if(lv===0){const t=r.slice(0,Math.min(5,r.length));return pk(t).m}
  const b=r[0].sc,c=r.filter(x=>x.sc>=b-(lv===1?20:5));return pk(c).m}
-function engineMove(){G.busy=true;render();setTimeout(()=>{const s=G.s,m=pick(s,G.lv),sn=san(s,m);G.an=mkAn(s,m);G.hist.push(sn);G.s=apply(s,m);G.last=[m.f,m.t];
- addFeed("opp",say(s,m,sn));G.busy=false;if(!end()&&inCheck(G.s))G.feed[G.feed.length-1].txt+=" You’re in check!";render()},40)}
+function engineMove(){G.busy=true;render();setTimeout(()=>{const s=G.s,m=pick(s,G.lv),sn=san(s,m);bookStep(sn);G.an=mkAn(s,m);G.hist.push(sn);G.s=apply(s,m);G.last=[m.f,m.t];
+ addFeed("opp",say(s,m,sn));G.busy=false;if(!end()&&inCheck(G.s))G.feed[G.feed.length-1].txt+=" You’re in check!";if(!G.over)guide();render()},40)}
 function hintBtn(){if(G.busy||G.over||G.s.t!==G.user)return;const b=scoreMoves(G.s,2)[0].m;G.hint++;G.hf=b.f;
  if(G.hint===1)addFeed("hint",`Look at your ${NAMES[G.s.b[b.f].toLowerCase()]} on ${sq(b.f)}. What can it do, or what is it facing? Tap Hint again to see the move.`);
  else{G.ht=b.t;addFeed("hint",`Try ${san(G.s,b)}: ${why(G.s,b)}.`)}render()}
-function undo(){if(G.busy||!G.snaps.length)return;stopV();const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null});G.feed.length=p.fl;if(G.mode==="pvp")G.user=G.s.t;render()}
+function undo(){if(G.busy||!G.snaps.length)return;stopV();const p=G.snaps.pop();Object.assign(G,{s:p.s,hist:p.hist,last:p.last,ulast:p.ulast,over:false,sel:-1,hint:0,hf:null,ht:null,keys:p.keys});G.feed.length=p.fl;if(G.mode==="pvp")G.user=G.s.t;render()}
 function render(){const fl=G.flip,ck=inCheck(G.s)?kingSq(G.s.b,G.s.t==="w"):-1,sc=G.sel>=0?(isW(G.s.b[G.sel])?"w":"b"):"",ob=sc&&sc!==G.user,mv=sc?legal({...G.s,t:sc,ep:sc===G.s.t?G.s.ep:-1}).filter(m=>m.f===G.sel).map(m=>m.t):[];let h="";
  for(let v=0;v<64;v++){const i=fl?63-v:v,r=i>>3,c=i&7,x=G.s.b[i];let cl="sq "+((r+c)%2?"d":"l");
   if(G.last&&(i===G.last[0]||i===G.last[1]))cl+=" last";if(i===G.sel)cl+=ob?" sel so":" sel";if(i===ck)cl+=" chk";if(i===G.hf||i===G.ht)cl+=" hint";
   if(mv.includes(i))cl+=" mv"+(x?" cp":"")+(ob?" om":"");
-  h+=`<div class="${cl}" data-i="${i}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100"><use href="#${x.toLowerCase()}"/></svg>`:""}${(v&7)===0?`<span class="co r">${8-r}</span>`:""}${(v>>3)===7?`<span class="co f">${FL[c]}</span>`:""}</div>`}
- board.innerHTML=h;
+  h+=`<div class="${cl}" data-i="${i}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100">${U(x.toLowerCase())}</svg>`:""}${(v&7)===0?`<span class="co r">${8-r}</span>`:""}${(v>>3)===7?`<span class="co f">${FL[c]}</span>`:""}</div>`}
+ board.innerHTML=h;{const bk=G.book&&G.s.t===G.user&&!G.over?bookNext(G.s):null;if(bk)board.insertAdjacentHTML("beforeend",arrowSvg(bk.f,bk.t,fl))}
  st.textContent=G.over?"Game over":G.busy?"Dr. Howl is thinking…":ob?"Opponent’s possible moves (red)":G.mode==="pvp"?(G.s.t==="w"?"White":"Black")+" to move"+(inCheck(G.s)?" — check!":""):inCheck(G.s)?"Your move, you’re in check!":"Your move";
  op.textContent=opening(G.hist)?"Opening: "+opening(G.hist):"";
- feed.innerHTML=G.feed.slice().reverse().map(e=>`<div class="fe ${e.tag}"><span class="chip">${CH[e.tag]}</span> ${e.txt}${e.les?`<div class="les">📘 ${LES[e.les]}</div>`:""}</div>`).join("");
- let m="";for(let i=0;i<G.hist.length;i+=2)m+=`<i>${i/2+1}.</i><span>${G.hist[i]}</span><span>${G.hist[i+1]||""}</span>`;mv_.innerHTML=m;mv_.scrollTop=mv_.scrollHeight;runAnim();persist()}
+ feed.innerHTML=G.feed.map((e,i)=>[e,i]).reverse().map(([e,i])=>`<div class="fe ${e.tag}"><span class="chip">${CH[e.tag]}</span> ${e.txt}${e.more?`<div class="mo">${e.more}</div>`:""}${e.mini?`<button class="sh2" data-o="${i}">${e.open?"Hide":"Show"} the position</button>${e.open?miniHtml(e.mini):""}`:""}${e.les?`<div class="les">📘 ${LES[e.les]}</div>`:""}</div>`).join("");
+ let m="";for(let i=0;i<G.hist.length;i+=2)m+=`<i>${i/2+1}.</i><span>${G.hist[i]}</span><span>${G.hist[i+1]||""}</span>`;mv_.innerHTML=m;mv_.scrollTop=mv_.scrollHeight;runAnim();persist();caps()}
 function mkAn(s,m){const W=s.t==="w",a={mv:[{f:m.f,t:m.t}]};if(m.fl==="oo")a.mv.push({f:m.t+1,t:m.t-1});if(m.fl==="ooo")a.mv.push({f:m.t-2,t:m.t+1});
  const cs=m.fl==="ep"?m.t+(W?8:-8):m.t,x=s.b[cs];if(x)a.cap={sq:cs,k:x.toLowerCase(),cls:isW(x)?"pw":"pb"};return a}
 function snd(cap){try{const c=snd.c||(snd.c=new(window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=cap?170:330;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+(cap?.2:.1));o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.22)}catch(e){}}
 function runAnim(){const a=G.an;G.an=null;if(!a)return;const fl=G.flip,pos=i=>{const v=fl?63-i:i;return[v&7,v>>3]};
  for(const{f,t}of a.mv){const el=board.querySelector(`[data-i="${t}"] .pc`);if(!el)continue;const[fx,fy]=pos(f),[tx,ty]=pos(t);el.style.zIndex=5;
   el.animate([{transform:`translate(${(fx-tx)*109}%,${(fy-ty)*109}%) scale(1.1)`},{transform:"none"}],{duration:300,easing:"cubic-bezier(.3,.7,.3,1)"})}
- if(a.cap){const se=board.querySelector(`[data-i="${a.cap.sq}"]`);if(se){const d=document.createElement("div");d.innerHTML=`<svg class="pc ${a.cap.cls}" viewBox="0 0 100 100"><use href="#${a.cap.k}"/></svg>`;const g=d.firstChild;g.style.cssText="position:absolute;z-index:4;left:4%;top:4%";se.appendChild(g);g.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.4) rotate(25deg)"}],{duration:340,delay:150,fill:"forwards"}).onfinish=()=>g.remove()}}
+ if(a.cap){const se=board.querySelector(`[data-i="${a.cap.sq}"]`);if(se){const d=document.createElement("div");d.innerHTML=`<svg class="pc ${a.cap.cls}" viewBox="0 0 100 100">${U(a.cap.k)}</svg>`;const g=d.firstChild;g.style.cssText="position:absolute;z-index:4;left:4%;top:4%";se.appendChild(g);g.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.4) rotate(25deg)"}],{duration:340,delay:150,fill:"forwards"}).onfinish=()=>g.remove()}}
  snd(!!a.cap)}
 const mv_=document.getElementById("mv");
 const PN={K:"king",Q:"queen",R:"rook",B:"bishop",N:"knight"},TTS="speechSynthesis" in window;let VO=true,ready=false;try{VO=localStorage.getItem("howl-voice")!=="off"}catch(e){}
@@ -323,12 +399,12 @@ if(!TTS)bv.style.display="none";vIcon();
 bv.onclick=()=>{VO=!VO;vIcon();if(VO)spk("Voice on.");else stopV();try{localStorage.setItem("howl-voice",VO?"on":"off")}catch(e){}};
 if(TTS){fillVoices();speechSynthesis.onvoiceschanged=fillVoices;vc.onchange=()=>{VCH=vc.value;try{localStorage.setItem("howl-vname",VCH)}catch(e){}stopV();spk("Good day. I am your chess professor.")}}else vc.style.display="none";
 board.onclick=e=>{const d=e.target.closest(".sq");if(d)click(+d.dataset.i)};
-bh.onclick=hintBtn;bu.onclick=undo;bn.onclick=()=>newGame(G.mode,G.opt);bm.onclick=menu;sd.onchange=()=>newGame("cpu");lv.onchange=()=>{G.lv=+lv.value};
+bh.onclick=hintBtn;bu.onclick=undo;bn.onclick=()=>ask("Would you like to restart this game?",()=>newGame(G.mode,G.opt));bm.onclick=menu;sd.onchange=()=>newGame("cpu");lv.onchange=()=>{G.lv=+lv.value};
 
-const SET={set:"classic",bg:"1",img:"",board:"wood",co:true};try{Object.assign(SET,JSON.parse(localStorage.getItem("howl-set")||"{}"))}catch(e){}
+const SET={set:"classic",bg:"1",img:"",board:"wood",co:true,name:""};try{Object.assign(SET,JSON.parse(localStorage.getItem("howl-set")||"{}"))}catch(e){}
 function applySet(){board.dataset.set=SET.set;board.dataset.board=SET.board;board.classList.toggle("nocoord",!SET.co);document.body.dataset.bg=SET.bg;document.body.style.background=SET.bg==="5"&&SET.img?`url(${SET.img}) center/cover fixed`:"";try{localStorage.setItem("howl-set",JSON.stringify(SET))}catch(e){}}
-function persist(){try{if(G.over)localStorage.removeItem("howl-game");else if(G.hist.length)localStorage.setItem("howl-game",JSON.stringify({s:G.s,hist:G.hist,last:G.last,user:G.user,lv:G.lv,mode:G.mode,title:G.title}))}catch(e){}}
-function saved(){try{return JSON.parse(localStorage.getItem("howl-game")||"null")}catch(e){return null}}
+function persist(){if(G.boot)return;const d=G.over?null:JSON.stringify({s:G.s,hist:G.hist,last:G.last,user:G.user,lv:G.lv,mode:G.mode,title:G.title,book:G.book});try{d?localStorage.setItem("howl-game",d):localStorage.removeItem("howl-game")}catch(e){}try{window.name=d?"howl:"+d:""}catch(e){}}
+function saved(){let d=null;try{d=localStorage.getItem("howl-game")}catch(e){}if(!d&&/^howl:/.test(window.name||""))d=window.name.slice(5);try{return d?JSON.parse(d):null}catch(e){return null}}
 function fen(f){const[p,t,c,ep]=f.split(" "),b=[];for(const ch of p.replace(/\//g,"")){if(/\d/.test(ch))for(let i=0;i<+ch;i++)b.push("");else b.push(ch)}return{b,t,c:c==="-"?"":c,ep:ep&&ep!=="-"?(8-ep[1])*8+FL.indexOf(ep[0]):-1,n:1}}
 const BOTS=[{n:"Rookie Bot",d:"Gentle and forgiving. Makes beginner mistakes you can learn to punish.",lv:0},{n:"Club Bot",d:"Solid and a little tricky. A fair match for most players.",lv:1},{n:"Master Bot",d:"Thinks deeper and punishes every slip.",lv:2},{n:"Tactics Lab",d:"Puzzles: find the checkmate or the fork.",lv:2,z:PZ()},{n:"Endgame Dojo",d:"Practice checkmating with queen or rook.",lv:2,z:EG()}];
 function PZ(){return[["6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1","Puzzle: checkmate in one. Look at the back rank."],["r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1","Puzzle: find the knight fork that wins the rook, with check."],["7k/8/6K1/8/8/8/8/Q7 w - - 0 1","Puzzle: checkmate in one with the queen. Your king helps."]]}
@@ -342,20 +418,44 @@ const TECH=[
 {n:"Ruy Lopez",s:"w",l:"e4 e5 Nf3 Nc6 Bb5 a6",v:"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6",d:"The bishop pressures the knight that guards e5. A slow, rich fight for the center.",k:["Retreat Ba4 and keep the pressure","Castle, then c3 and d4","Patience beats early captures"]},
 {n:"Sicilian Defence",s:"b",l:"e4",v:"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6",d:"Black answers e4 with c5, trading a wing pawn for a central one and playing for imbalance.",k:["Play c5, then Nc6 and Nf6","Use the half-open c-file","Counterattack, don’t copy White"]},
 {n:"Caro-Kann",s:"b",l:"e4",v:"e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6",d:"A sturdy defence: c6 prepares d5 and keeps Black’s structure healthy with a good bishop.",k:["Play c6, then d5","Bring the light bishop out before e6","Solid first, counterplay later"]}];
-let TV=null,TT=null;
+let TV=null,TT=null,cur="menu";
 const OV=document.getElementById("ov");
+const CK=[...Array(49)].map((_,i)=>{const r=i/7|0,c=i%7;return(r+c)%2?`<rect x="${80+c*16}" y="${14+r*16}" width="16" height="16"/>`:""}).join("");
+const STARS=[[18,30],[52,14],[96,16],[182,24],[190,96],[160,128],[12,66]].map(([x,y],i)=>`<circle class="st" cx="${x}" cy="${y}" r="1.6" fill="#fff" style="animation-delay:${i*.37}s"/>`).join("");
+const CREST=`<svg class="crest" viewBox="0 0 200 150"><defs><radialGradient id="mn" cx=".4" cy=".35"><stop offset="0" stop-color="#fff8dc"/><stop offset=".7" stop-color="#e9d79a"/><stop offset="1" stop-color="#b8975a"/></radialGradient><clipPath id="mcl"><circle cx="128" cy="62" r="48"/></clipPath><linearGradient id="wf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2d3548"/><stop offset="1" stop-color="#07090d"/></linearGradient></defs><circle class="glow" cx="128" cy="62" r="64" fill="#f2d98a" opacity=".16"/><circle cx="128" cy="62" r="48" fill="url(#mn)"/><g clip-path="url(#mcl)" fill="#7a6430" opacity=".22">${CK}</g>${STARS}<g transform="rotate(-80 140 26)" fill="none" stroke="#f2d98a" stroke-width="1.6" stroke-linecap="round"><circle class="rg" cx="140" cy="26" r="10" stroke-dasharray="14 120"/><circle class="rg" style="animation-delay:.8s" cx="140" cy="26" r="10" stroke-dasharray="14 120"/><circle class="rg" style="animation-delay:1.6s" cx="140" cy="26" r="10" stroke-dasharray="14 120"/></g><g class="wolf"><polygon points="24,150 34,122 26,98 28,70 34,38 48,60 58,34 70,62 86,64 114,38 136,20 140,31 120,47 104,58 127,71 118,81 92,79 82,94 92,106 80,112 92,124 82,134 96,150" fill="url(#wf)" stroke="#c9a25a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="70" cy="64" r="8" fill="#c9a25a"/><circle cx="70" cy="64" r="3" fill="#07090d"/><path d="M95 66l9-4-4 8z" fill="#ffdc78"/></g></svg>`;
+const INIT={p:8,n:2,b:2,r:2,q:1};
+function U(k,set){const p={mech:"m_",fantasy:"f_"}[set||SET.set]||"";return`<use href="#${p}${k}"/>`}
+function missing(s,col){const c={p:0,n:0,b:0,r:0,q:0};for(const x of s.b)if(x&&isW(x)===(col==="w")&&c[x.toLowerCase()]!==undefined)c[x.toLowerCase()]++;let pro=0;for(const k of"nbrq")pro+=Math.max(0,c[k]-INIT[k]);const m={p:Math.max(0,8-c.p-pro)};for(const k of"nbrq")m[k]=Math.max(0,INIT[k]-c[k]);return m}
+function caps(){const bc=G.flip?"b":"w",tc=bc==="w"?"b":"w",mb=missing(G.s,bc),mt=missing(G.s,tc),val=m=>m.p+3*m.n+3*m.b+5*m.r+9*m.q,d=val(mb)-val(mt);
+ const row=(m,col,adv)=>"qrbnp".split("").map(k=>Array(m[k]).fill(`<svg class="pc ${col==="w"?"pw":"pb"}" viewBox="0 0 100 100">${U(k)}</svg>`).join("")).join("")+(adv>0?`<b>+${adv}</b>`:"");
+ ct.dataset.set=cb.dataset.set=SET.set;ct.innerHTML=row(mb,bc,d>0?d:0);cb.innerHTML=row(mt,tc,d<0?-d:0)}
+function askPromo(c){const P=document.getElementById("pro"),col=G.s.t==="w"?"pw":"pb";P.dataset.set=SET.set;
+ P.innerHTML=`<div class="pbox"><div>Promote your pawn to</div><div class="pr">${["q","r","b","n"].map(k=>`<button data-p="${k}"><svg class="pc ${col}" viewBox="0 0 100 100">${U(k)}</svg></button>`).join("")}</div></div>`;P.classList.add("on");
+ P.onclick=e=>{const b=e.target.closest("[data-p]");if(!b&&e.target!==P)return;P.classList.remove("on");if(b)play(c.find(m=>m.p===b.dataset.p))}}
+function ask(msg,yes){const C=document.getElementById("cf");C.innerHTML=`<div class="pbox"><div>${msg}</div><div class="pr c"><button data-y="1">Yes</button><button data-y="0">No</button></div></div>`;C.classList.add("on");
+ C.onclick=e=>{const b=e.target.closest("[data-y]");if(!b&&e.target!==C)return;C.classList.remove("on");if(b&&b.dataset.y==="1")yes()}}
+function enterGame(){OV.classList.remove('on');if(cur==="menu"){try{history.pushState({g:1},"")}catch(e){}}cur="game"}
+const fs2=x=>x.replace(/[+#]/g,""),cp=t=>t[0].toUpperCase()+t.slice(1);
+function bookNext(s){const b=G.book;if(!b||b.i>=b.m.length)return null;return legal(s).find(y=>fs2(san(s,y))===fs2(b.m[b.i]))||null}
+function bookMove(s){return G&&G.book&&s.t!==G.user?bookNext(s):null}
+function bookStep(sn){const b=G.book;if(!b)return;if(b.i<b.m.length&&fs2(sn)===fs2(b.m[b.i])){b.i++;if(b.i>=b.m.length){G.book=null;G.devMsg="You completed the "+G.title+" line. From here you are on your own, and I will keep commenting."}}else{G.devMsg=G.s.t===G.user?"You stepped off the book move here. That is fine: now rely on the principles."+(b.i<b.m.length?" The book continued with "+b.m[b.i]+".":""):null;G.book=null}}
+function guide(){if(G.devMsg){addFeed("info",G.devMsg);G.devMsg=null}const m=G.book&&G.s.t===G.user&&!G.over?bookNext(G.s):null;if(m)addFeed("hint",`Next in the ${G.title}: play ${san(G.s,m)} (gold arrow). ${cp(why(G.s,m))}.`)}
+function arrowSvg(f,t,fl){const P=q=>{const v=fl?63-q:q;return[(v&7)+.5,(v>>3)+.5]},[x1,y1]=P(f),[x2,y2]=P(t),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);return`<svg class="barw" viewBox="0 0 8 8"><defs><marker id="bk" markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" orient="auto"><path d="M0 0L3 1.5 0 3z" fill="#f5c542"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2-dx/L*.35}" y2="${y2-dy/L*.35}" stroke="#f5c542" stroke-width=".26" stroke-linecap="round" marker-end="url(#bk)" opacity=".92"/></svg>`}
+const pkey=s=>s.b.join("")+s.t+s.c+s.ep;
+function drawWhy(){const b=G.s.b.filter(x=>x&&x.toLowerCase()!=="k");if(!b.length)return"Only the kings remain.";if(b.length===1&&"nb".includes(b[0].toLowerCase()))return"Not enough material to checkmate.";const kk=pkey(G.s);if((G.keys||[]).filter(x=>x===kk).length>=3)return"Threefold repetition.";return""}
+
 const LAMP='<svg viewBox="0 0 100 100"><defs><radialGradient id="mg" cx=".38" cy=".33"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#d8c58d"/><stop offset="1" stop-color="#7d6224"/></radialGradient></defs><circle cx="50" cy="50" r="44" fill="url(#mg)" stroke="#c9a25a" stroke-width="7"/><circle cx="50" cy="50" r="29" fill="none" stroke="#6b5420" stroke-width="2" opacity=".55"/><circle class="hot" cx="50" cy="50" r="10" fill="#fff6c8" style="filter:drop-shadow(0 0 7px #ffe9a0)"/></svg><b class="beam"></b>';
 const bgHtml=()=>`<div class="mbg">${[["n",6,12,0],["q",62,58,3],["r",12,72,6],["b",68,8,9],["p",38,40,12]].map(([k,x,y,d])=>`<svg class="fl pc pw" style="left:${x}%;top:${y}%;animation-delay:-${d}s" viewBox="0 0 100 100"><use href="#${k}"/></svg>`).join("")}</div>`;
-function menu(){clearInterval(TT);const g=saved(),I=[["Continue","Pick up where you left off"],["Pass & Play","Two players, one device"],["Training","Sparring bots and drills"],["Settings","Pieces and backgrounds"],["Pro Techniques","Openings, gambits, systems"]];
- OV.innerHTML=bgHtml()+`<div class="mc"><div class="logo"><svg class="band" viewBox="0 0 300 50" preserveAspectRatio="none"><path d="M8 48Q150 -22 292 48"/></svg><span>H</span><span class="lamp" style="animation-delay:.09s">${LAMP}</span><span style="animation-delay:.18s">W</span><span style="animation-delay:.27s">L</span></div><div class="tag">Chess, taught out loud</div>`+I.map(([t,d],i)=>`<button class="mi" data-a="${i}" style="animation-delay:${.7+i*.09}s"${i===0&&!g?" disabled":""}><i>0${i+1}</i><b>${t}</b><small>${i===0&&g?(g.mode==="pvp"?"Pass & Play":g.title||"vs bot")+" · move "+Math.ceil(g.hist.length/2):d}</small></button>`).join("")+"</div>";OV.classList.add("on");OV.scrollTop=0}
-function sub(t,d,b,back){clearInterval(TT);OV.innerHTML=bgHtml()+`<div class="mc sub"><button class="bk" data-a="${back||"menu"}">← Back</button><h2>${t}</h2><p>${d}</p>${b}</div>`}
+function menu(){clearInterval(TT);cur="menu";const g=saved(),I=[["Continue","Pick up where you left off"],["Pass & Play","Two players, one device"],["Training","Sparring bots and drills"],["Settings","Pieces and backgrounds"],["Pro Techniques","Openings, gambits, systems"]];
+ OV.innerHTML=bgHtml()+`<div class="mc"><div class="brand">${CREST}<div class="bn1">Dr. Howl’s</div><div class="bn2">${[..."CHESS"].map((c,i)=>`<span style="animation-delay:${.6+i*.08}s,${1.8+i*.15}s">${c}</span>`).join("")}</div></div><div class="tag">Chess, taught out loud</div>`+I.map(([t,d],i)=>`<button class="mi" data-a="${i}" style="animation-delay:${.7+i*.09}s"${i===0&&!g?" disabled":""}><i>0${i+1}</i><b>${t}</b><small>${i===0&&g?(g.mode==="pvp"?"Pass & Play":g.title||"vs bot")+" · move "+Math.ceil(g.hist.length/2):d}</small></button>`).join("")+"</div>";OV.classList.add("on");OV.scrollTop=0}
+function sub(t,d,b,back){clearInterval(TT);if(cur==="menu"){try{history.pushState({s:1},"")}catch(e){}}cur="sub";OV.innerHTML=bgHtml()+`<div class="mc sub"><button class="bk" data-a="${back||"menu"}">← Back</button><h2>${t}</h2><p>${d}</p>${b}</div>`}
 function trainScreen(){sub("Training","Pick a tutor bot. Each one comments on every move you make.",`<div class="sw" style="margin-bottom:12px"><div data-a="sw" data-v="w" class="${sd.value==="w"?"on":""}">Play White</div><div data-a="sw" data-v="b" class="${sd.value==="b"?"on":""}">Play Black</div></div>`+BOTS.map((b,i)=>`<button class="tc" data-a="bot" data-i="${i}" style="animation-delay:${i*.06}s"><b>${b.n}</b><span>${b.d}</span></button>`).join(""))}
 function techScreen(){sub("Pro Techniques","Learn the ideas behind famous openings, then practice them against a bot.",TECH.map((t,i)=>`<button class="tc" data-a="tech" data-i="${i}" style="animation-delay:${i*.05}s"><b>${t.n}</b><span>${t.s==="w"?"Play as White":"Play as Black"} · ${t.l.split(" ").slice(0,4).join(" ")}</span></button>`).join(""))}
 function techDetail(i){const t=TECH[i];TV={t,i:0,st:[init()],mv:[]};let q=TV.st[0];const f=x=>x.replace(/[+#]/g,"");
  for(const x of t.v.split(" ")){const m=legal(q).find(y=>f(san(q,y))===f(x));if(!m)break;TV.mv.push(m);q=apply(q,m);TV.st.push(q)}
  sub(t.n,t.d,`<div id="tv"></div><div class="tc" style="cursor:default;animation-delay:.1s"><b>Key ideas</b><span>${t.k.map(x=>"• "+x).join("<br>")}</span></div><button class="gold" data-a="prac" data-i="${i}">Practice vs bot</button>`,"4");tvDraw()}
 function tvDraw(){const E=document.getElementById("tv");if(!E||!TV)return;const{t,i,st,mv}=TV,s=st[i],m=mv[i],fl=t.s==="b";let h="";
- for(let v=0;v<64;v++){const q=fl?63-v:v,r=q>>3,c=q&7,x=s.b[q];h+=`<div class="sq ${(r+c)%2?"d":"l"}${m&&(q===m.f||q===m.t)?" last":""}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100"><use href="#${x.toLowerCase()}"/></svg>`:""}</div>`}
+ for(let v=0;v<64;v++){const q=fl?63-v:v,r=q>>3,c=q&7,x=s.b[q];h+=`<div class="sq ${(r+c)%2?"d":"l"}${m&&(q===m.f||q===m.t)?" last":""}">${x?`<svg class="pc ${isW(x)?"pw":"pb"}" viewBox="0 0 100 100">${U(x.toLowerCase())}</svg>`:""}</div>`}
  const P=q=>{const v=fl?63-q:q;return[(v&7)+.5,(v>>3)+.5]};let ar="",tx,plain;
  if(m){const[a,b]=P(m.f),[c,d]=P(m.t),mine=(s.t==="w")===(t.s==="w"),col=mine?"#f5c542":"#8fb4ff",dx=c-a,dy=d-b,L=Math.hypot(dx,dy),sn=san(s,m),side=s.t==="w"?"White":"Black";
   ar=`<svg class="arw" viewBox="0 0 8 8"><defs><marker id="ah" markerWidth="3" markerHeight="3" refX="1.5" refY="1.5" orient="auto"><path d="M0 0L3 1.5 0 3z" fill="${col}"/></marker></defs><line x1="${a}" y1="${b}" x2="${c-dx/L*.35}" y2="${d-dy/L*.35}" stroke="${col}" stroke-width=".26" stroke-linecap="round" marker-end="url(#ah)" opacity=".92"/></svg>`;
@@ -365,23 +465,23 @@ function tvDraw(){const E=document.getElementById("tv");if(!E||!TV)return;const{
 function tvNav(a){if(!TV)return;clearInterval(TT);if(a==="tn")TV.i=Math.min(TV.mv.length,TV.i+1);else if(a==="tp")TV.i=Math.max(0,TV.i-1);else{TV.i=0;tvDraw();TT=setInterval(()=>{if(TV.i<TV.mv.length){TV.i++;tvDraw()}else clearInterval(TT)},3200);return}tvDraw()}
 function vIcon(){bv.innerHTML=VO?'<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>':'<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19"/><path d="M16 9l6 6M22 9l-6 6"/></svg>'}
 function fxOff(){document.getElementById("fx").classList.remove("on")}
-function fx(kind,sub,col){const F=document.getElementById("fx"),D=kind==="draw",W=kind==="win",C=["#c9a25a","#f6e7b4","#e05d5d","#5da9e0","#7fc394","#fff"];let p="";
+function fx(kind,sub,col,title){const F=document.getElementById("fx"),D=kind==="draw",W=kind==="win",C=["#c9a25a","#f6e7b4","#e05d5d","#5da9e0","#7fc394","#fff"];let p="";
  for(let i=0;i<(D?26:W?80:0);i++){const l=Math.random()*100,d=Math.random()*1.5,t=2.5+Math.random()*2.5;p+=D?`<span class="sn" style="left:${l}%;animation-duration:${t+3}s;animation-delay:${d}s;font-size:${10+Math.random()*16}px">❄</span>`:`<span class="cf" style="left:${l}%;background:${C[i%6]};width:${6+Math.random()*6}px;animation-duration:${t}s;animation-delay:${d}s"></span>`}
- const K=c=>`<svg class="pc ${c}" viewBox="0 0 100 100"><use href="#k"/></svg>`;
- F.innerHTML=`<div class="fxbg ${kind}"></div>${p}<div class="fxc ${kind}"><div class="rays"></div><div class="kk${D?"":" one"}">${D?K("pw")+K("pb"):K(col||"pw")}</div><h3>${D?"Stalemate":W?"Checkmate!":"Checkmate"}</h3><p>${sub}</p><div class="fxb"><button data-f="again">Play again</button><button data-f="menu">Menu</button><button data-f="x">Review</button></div></div>`;F.classList.add("on");
+ const K=c=>`<svg class="pc ${c}" viewBox="0 0 100 100">${U("k")}</svg>`;
+ F.innerHTML=`<div class="fxbg ${kind}"></div>${p}<div class="fxc ${kind}"><div class="rays"></div><div class="kk${D?"":" one"}">${D?K("pw")+K("pb"):K(col||"pw")}</div><h3>${D?(title||"Stalemate"):W?"Checkmate!":"Checkmate"}</h3><p>${sub}</p><div class="fxb"><button data-f="again">Play again</button><button data-f="menu">Menu</button><button data-f="x">Review</button></div></div>`;F.classList.add("on");
  F.onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;fxOff();if(b.dataset.f==="again")newGame(G.mode,G.opt);if(b.dataset.f==="menu")menu()}}
-function settings(){const P=[["classic","Classic"],["retro","Retro"],["fantasy","Fantasy"],["matrix","Matrix"]],Bd=[["wood","Wood"],["green","Green"],["ice","Ice"],["slate","Slate"],["rose","Rose"],["night","Night"]],B=[["1","Midnight"],["2","Forest"],["3","Ember"],["4","Paper"]],cells="<i class=l></i><i class=d></i><i class=l></i><i class=d></i><i class=d></i><i class=l></i><i class=d></i><i class=l></i>";
- sub("Settings","Make it yours.",'<div class="sh">Pieces</div><div class="sw">'+P.map(([v,n])=>`<div data-a="set" data-v="${v}" class="${SET.set===v?"on":""}"><div data-set="${v}" style="display:flex;justify-content:center"><svg class="pc pw" viewBox="0 0 100 100"><use href="#n"/></svg><svg class="pc pb" viewBox="0 0 100 100"><use href="#n"/></svg></div>${n}</div>`).join("")+'</div><div class="sh">Board</div><div class="sw">'+Bd.map(([v,n])=>`<div data-a="bd" data-v="${v}" class="${SET.board===v?"on":""}"><div class="bpv" data-board="${v}">${cells}</div>${n}</div>`).join("")+`<div data-a="co" class="${SET.co?"on":""}"><div class="bpv" style="place-items:center;font:600 20px Georgia;background:#ffffff0d">a1 h8</div>Coordinates ${SET.co?"on":"off"}</div></div><div class="sh">Background</div><div class="sw">`+B.map(([v,n])=>`<div data-a="bg" data-v="${v}" class="${SET.bg===v?"on":""}"><div class="bgp" data-bg="${v}"></div>${n}</div>`).join("")+`<div data-a="img" class="${SET.bg==="5"?"on":""}"><div class="bgp" style="${SET.img?`background:url(${SET.img}) center/cover`:"background:#222"}"></div>My image</div></div><input type="file" accept="image/*" id="fi" hidden>`);
- fi.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);SET.img=c.toDataURL("image/jpeg",.7);SET.bg="5";applySet();settings()};im.src=r.result};if(fi.files[0])r.readAsDataURL(fi.files[0])}}
-function bot(i){const b=BOTS[i],o={user:b.z?"w":sd.value,lv:b.lv,title:b.n};if(b.z){const p=pk(b.z);o.s=fen(p[0]);o.msg=p[1]}else o.msg=`${b.n} here. ${b.d} You play ${o.user==="w"?"White":"Black"}. Your move!`;OV.classList.remove("on");newGame("cpu",o)}
-function prac(i){const t=TECH[i],h=[];let s=init();for(const x of t.l.split(" ")){const m=legal(s).find(y=>san(s,y).replace(/[+#]/g,"")===x);if(!m)break;h.push(san(s,m));s=apply(s,m)}
- OV.classList.remove("on");newGame("cpu",{s,hist:h,user:t.s,lv:1,title:t.n,msg:`Practicing the ${t.n}. ${t.k[0]}. Your move!`})}
+function settings(){const P=[["classic","Classic"],["retro","Retro"],["matrix","Matrix"],["mech","Mechanical"],["fantasy","Fantasy"]],Bd=[["wood","Wood"],["green","Green"],["ice","Ice"],["slate","Slate"],["rose","Rose"],["night","Night"]],B=[["1","Midnight"],["2","Forest"],["3","Ember"],["4","Paper"]],cells="<i class=l></i><i class=d></i><i class=l></i><i class=d></i><i class=d></i><i class=l></i><i class=d></i><i class=l></i>";
+ sub("Settings","Make it yours.",`<div class="sh">Your name</div><input class="ti" id="nmi" maxlength="20" placeholder="What should the maestro call you?" value="${SET.name||""}">`+'<div class="sh">Pieces</div><div class="sw">'+P.map(([v,n])=>`<div data-a="set" data-v="${v}" class="${SET.set===v?"on":""}"><div data-set="${v}" style="display:flex;justify-content:center"><svg class="pc pw" viewBox="0 0 100 100">${U("n",v)}</svg><svg class="pc pb" viewBox="0 0 100 100">${U("n",v)}</svg></div>${n}</div>`).join("")+'</div><div class="sh">Board</div><div class="sw">'+Bd.map(([v,n])=>`<div data-a="bd" data-v="${v}" class="${SET.board===v?"on":""}"><div class="bpv" data-board="${v}">${cells}</div>${n}</div>`).join("")+`<div data-a="co" class="${SET.co?"on":""}"><div class="bpv" style="place-items:center;font:600 20px Georgia;background:#ffffff0d">a1 h8</div>Coordinates ${SET.co?"on":"off"}</div></div><div class="sh">Background</div><div class="sw">`+B.map(([v,n])=>`<div data-a="bg" data-v="${v}" class="${SET.bg===v?"on":""}"><div class="bgp" data-bg="${v}"></div>${n}</div>`).join("")+`<div data-a="img" class="${SET.bg==="5"?"on":""}"><div class="bgp" style="${SET.img?`background:url(${SET.img}) center/cover`:"background:#222"}"></div>My image</div></div><input type="file" accept="image/*" id="fi" hidden>`);
+ nmi.oninput=()=>{SET.name=nmi.value.replace(/[<>&"]/g,"").trim().slice(0,20);applySet()};fi.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);SET.img=c.toDataURL("image/jpeg",.7);SET.bg="5";applySet();settings()};im.src=r.result};if(fi.files[0])r.readAsDataURL(fi.files[0])}}
+function bot(i){const b=BOTS[i],o={user:b.z?"w":sd.value,lv:b.lv,title:b.n};if(b.z){const p=pk(b.z);o.s=fen(p[0]);o.msg=p[1]}else o.msg=`${b.n} here. ${b.d} You play ${o.user==="w"?"White":"Black"}. Your move!`;enterGame();newGame("cpu",o)}
+function prac(i){const t=TECH[i];enterGame();newGame("cpu",{user:t.s,lv:1,title:t.n,book:{m:t.v.split(" "),i:0},msg:`Guided practice: the ${t.n}. Follow the gold arrow on the board and I will explain every move. ${t.k[0]}.`})}
 function act(a,d){if(a==="menu")return menu();
- if(a==="0"){const g=saved();if(!g)return;OV.classList.remove("on");newGame(g.mode,{s:g.s,hist:g.hist,last:g.last,user:g.user,lv:g.lv,title:g.title,msg:"Welcome back! Here’s where we left off."});if(g.mode!=="pvp")G.opt={user:g.user,lv:g.lv};else G.opt=undefined;return}
- if(a==="1"){OV.classList.remove("on");return newGame("pvp")}
+ if(a==="0"){const g=saved();if(!g)return;enterGame();newGame(g.mode,{s:g.s,hist:g.hist,last:g.last,user:g.user,lv:g.lv,title:g.title,book:g.book,msg:"Welcome back! Here’s where we left off."});if(g.mode!=="pvp")G.opt={user:g.user,lv:g.lv};else G.opt=undefined;return}
+ if(a==="1"){enterGame();return newGame("pvp")}
  if(a==="2")return trainScreen();if(a==="3")return settings();if(a==="4")return techScreen();
  if(a==="bot")return bot(+d.i);if(a==="tech")return techDetail(+d.i);if(a==="prac")return prac(+d.i);
  if(a==="set"){SET.set=d.v;applySet();return settings()}if(a==="bg"){SET.bg=d.v;applySet();return settings()}if(a==="img")fi.click();if(a==="bd"){SET.board=d.v;applySet();settings()}if(a==="co"){SET.co=!SET.co;applySet();settings()}if(a==="sw"){sd.value=d.v;trainScreen()}if(a==="tn"||a==="tp"||a==="ta")tvNav(a)}
+feed.onclick=e=>{const b=e.target.closest("[data-o]");if(b){const f=G.feed[+b.dataset.o];f.open=!f.open;render()}};
 OV.onclick=e=>{const t=e.target.closest("[data-a]");if(t&&!t.disabled)act(t.dataset.a,t.dataset)};
-applySet();newGame();menu();
+applySet();newGame("cpu",{boot:true});menu();addEventListener("pagehide",persist);document.addEventListener("visibilitychange",()=>{if(document.hidden)persist()});addEventListener("popstate",()=>{if(cur!=="menu")menu()});try{if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 </script></body></html>
